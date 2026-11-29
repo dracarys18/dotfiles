@@ -20,7 +20,6 @@
       "vicinae"
       "chatterino"
       "obsidian"
-      "kde-connect"
       "ghostty"
     ];
     masApps = {
