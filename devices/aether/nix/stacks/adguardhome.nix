@@ -11,6 +11,7 @@ in
   services.caddy.virtualHosts."dns.${config.homelab.domain}".extraConfig = ''
     import auth
     reverse_proxy 127.0.0.1:3000 {
+      header_up -Cookie
       header_up Authorization "{$ADGUARD_BASIC_AUTH}"
     }
   '';
