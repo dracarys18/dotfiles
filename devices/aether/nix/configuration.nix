@@ -114,31 +114,11 @@
         "1.1.1.1:53"
       ];
       server_names = [
-        "dnscry.pt-mumbai02-ipv4"
-        "dnscry.pt-bengaluru-ipv4"
+        "quad9-dnscrypt-ip4-nofilter-pri"
+        "quad9-dnscrypt-ip6-nofilter-pri"
       ];
-      static."dnscry.pt-mumbai02-ipv4".stamp = "sdns://AQcAAAAAAAAADDE1Ny4yMC4yNy43OSCWqeT_u1nn0f3mZBAXCN7K40kyMWyMgma2VqLqJhijIhkyLmRuc2NyeXB0LWNlcnQuZG5zY3J5LnB0";
-      static."dnscry.pt-bengaluru-ipv4".stamp = "sdns://AQcAAAAAAAAADzE2MC4xOTEuMTgyLjIxNiDM3lhIXzCtFbHampFM4K_NDUnKalgxd72L-5ye1X4qExkyLmRuc2NyeXB0LWNlcnQuZG5zY3J5LnB0";
-      static."dnscry.pt-anon-bengaluru-ipv4".stamp = "sdns://gQ8xNjAuMTkxLjE4Mi4yMTY";
-      static."dnscry.pt-anon-bengaluru-ipv6".stamp = "sdns://gRZbMjQwMTpkNGUwOjE6ZjdmZDo6NTNd";
-      static."dnscry.pt-anon-mumbai02-ipv4".stamp = "sdns://gQwxNTcuMjAuMjcuNzk";
-      static."dnscry.pt-anon-mumbai02-ipv6".stamp = "sdns://gRFbMjYwMjpmYTA4OjU6Ojc1XQ";
-      anonymized_dns.routes = [
-        {
-          server_name = "dnscry.pt-bengaluru-ipv4";
-          via = [
-            "dnscry.pt-anon-mumbai02-ipv4"
-            "dnscry.pt-anon-mumbai02-ipv6"
-          ];
-        }
-        {
-          server_name = "dnscry.pt-mumbai02-ipv4";
-          via = [
-            "dnscry.pt-anon-bengaluru-ipv4"
-            "dnscry.pt-anon-bengaluru-ipv6"
-          ];
-        }
-      ];
+      static."quad9-dnscrypt-ip4-nofilter-pri".stamp = "sdns://AQcAAAAAAAAADTkuOS45LjEwOjg0NDMgZ8hHuMh1jNEgJFVDvnVnRt803x2EwAuMRwNo34Idhj4ZMi5kbnNjcnlwdC1jZXJ0LnF1YWQ5Lm5ldA";
+      static."quad9-dnscrypt-ip6-nofilter-pri".stamp = "sdns://AQcAAAAAAAAAElsyNjIwOmZlOjoxMF06ODQ0MyBnyEe4yHWM0SAkVUO-dWdG3zTfHYTAC4xHA2jfgh2GPhkyLmRuc2NyeXB0LWNlcnQucXVhZDkubmV0";
     };
   };
 
