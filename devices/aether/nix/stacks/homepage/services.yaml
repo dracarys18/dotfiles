@@ -9,6 +9,11 @@
         description: Single sign-on in front of the rest
         icon: authelia.png
         siteMonitor: https://auth.karthihegde.dev/
+    - LLDAP:
+        href: https://admin.karthihegde.dev/
+        description: LDAP directory behind Authelia; users and groups
+        icon: lldap.png
+        siteMonitor: https://admin.karthihegde.dev/
     - SearXNG:
         href: https://search.karthihegde.dev/
         description: Meta search
