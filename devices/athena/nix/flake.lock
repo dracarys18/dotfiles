@@ -492,11 +492,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796111378,
-        "narHash": "sha256-j0MwC1O15INgIIPVsTmdA3TWBJZxhXBj/bdvLgqpqqM=",
+        "lastModified": 1796139723,
+        "narHash": "sha256-POf+2Us0K0ZdYlnZYaiyE1F8ehOMknOI83+8Hraq9bI=",
         "owner": "dracarys18",
         "repo": "yabai",
-        "rev": "ff6fd380c74b952ec0e29a2277f2d370664bc637",
+        "rev": "494a8f835a50f2f35e791729b0644ca413aba418",
         "type": "github"
       },
       "original": {
