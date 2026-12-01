@@ -24,9 +24,9 @@
       url = "github:catppuccin/tmux/1612a23174a6771ac466312eb156f83b8b89d907";
       flake = false;
     };
-    yabai-macos27 = {
-      url = "github:AhsanFazal/yabai/ad8d5adfdc39c76399599ae79a264f2525f6ca5e";
-      flake = false;
+    yabai = {
+      url = "github:dracarys18/yabai/macos27";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     kubectl-aliases = {
       url = "github:ahmetb/kubectl-aliases";

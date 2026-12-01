@@ -6,33 +6,12 @@
 }:
 
 let
-  yabai = pkgs.stdenvNoCC.mkDerivation {
-    pname = "yabai";
-    version = "7.1.25-macos27";
-    src = inputs.yabai-macos27;
-    nativeBuildInputs = [ pkgs.installShellFiles ];
-    dontConfigure = true;
-    buildPhase = ''
-      runHook preBuild
-      unset SDKROOT DEVELOPER_DIR MACOSX_DEPLOYMENT_TARGET
-      HOME=$TMPDIR PATH=${pkgs.xxd}/bin:/usr/bin:/bin:/usr/sbin:/sbin make install
-      /usr/bin/codesign --force --sign - --identifier com.asmvik.yabai bin/yabai
-      runHook postBuild
-    '';
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out/bin
-      cp bin/yabai $out/bin/yabai
-      installManPage doc/yabai.1
-      runHook postInstall
-    '';
-    meta.mainProgram = "yabai";
-  };
+  yabai = inputs.yabai.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   services.yabai = {
     enable = true;
-    package = yabai; # TODO(macOS 27): remove with the block above
+    package = yabai;
     enableScriptingAddition = true;
     config = {
       layout = "bsp";
@@ -72,6 +51,10 @@ in
       yabai -m rule --apply
     '';
   };
+
+  security.sudo.extraConfig = ''
+    ${config.system.primaryUser} ALL=(root) NOPASSWD: ${yabai}/bin/yabai --load-sa
+  '';
 
   services.skhd = {
     enable = true;
