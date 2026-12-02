@@ -60,6 +60,20 @@ let
                 where m.statistic_id = 'sensor.smart_wi_fi_plug_energy'
                   and s.start_ts < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata'))
                 order by s.start_ts desc limit 1) b
+      - name: Electricity last month
+        db_url: !env_var RECORDER_DB_URL
+        column: kwh
+        unit_of_measurement: kWh
+        query: >
+          select round(coalesce(a.sum, 0)::numeric - coalesce(b.sum, 0)::numeric, 2) as kwh
+          from (select s.sum from statistics s join statistics_meta m on m.id = s.metadata_id
+                where m.statistic_id = 'sensor.smart_wi_fi_plug_energy'
+                  and s.start_ts < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata'))
+                order by s.start_ts desc limit 1) a
+          cross join (select s.sum from statistics s join statistics_meta m on m.id = s.metadata_id
+                where m.statistic_id = 'sensor.smart_wi_fi_plug_energy'
+                  and s.start_ts < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata') - interval '1 month')
+                order by s.start_ts desc limit 1) b
 
     rest:
       - resource: "https://api.ipify.org?format=json"

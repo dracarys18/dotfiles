@@ -10,11 +10,11 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: This month
+            heading: Electricity
             icon: mdi:calendar-month
           - type: markdown
             content: >
-              Consumed **{{ states('sensor.electricity_this_month') | float(0) | round(2) }} kWh** electricity this month
+              Consumed **{{ states('sensor.electricity_this_month') | float(0) | round(2) }} kWh** this month, **{{ states('sensor.electricity_last_month') | float(0) | round(2) }} kWh** last month
           - type: weather-forecast
             entity: weather.forecast_home
             forecast_type: daily
