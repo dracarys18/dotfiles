@@ -48,6 +48,8 @@ in
       yabai -m space "$(normal_spaces | jq '.[-1].index')" --label obs
       yabai -m rule --add label=obs app="^OBS Studio$" space=obs
 
+      yabai -m rule --add app="^Telegram$" title="^$" manage=off
+
       yabai -m rule --apply
     '';
   };
