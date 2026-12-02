@@ -22,9 +22,5 @@
       "obsidian"
       "ghostty"
     ];
-    masApps = {
-      Developer = 640199958;
-      TestFlight = 899247664;
-    };
   };
 }
