@@ -60,6 +60,7 @@ in
 
   services.skhd = {
     enable = true;
+    package = inputs.skhd.packages.${pkgs.stdenv.hostPlatform.system}.default;
     skhdConfig = ''
       rctrl + shift - q : skhd -k "cmd - q"
       alt + shift - q   : skhd -k "cmd - q"

@@ -304,6 +304,7 @@
         "nixvim": "nixvim",
         "pared": "pared",
         "rust-overlay": "rust-overlay",
+        "skhd": "skhd",
         "sonora": "sonora",
         "sops-nix": "sops-nix",
         "tmux-catppuccin": "tmux-catppuccin",
@@ -351,6 +352,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "skhd": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796203588,
+        "narHash": "sha256-ruIPR/QKlBtABOs/KrcIFJF4cAX9Bjhoo+Kpzu6N3dI=",
+        "owner": "dracarys18",
+        "repo": "skhd",
+        "rev": "3956a6fab8c7efdb0674bd118f72b20bd1fb5203",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dracarys18",
+        "repo": "skhd",
         "type": "github"
       }
     },

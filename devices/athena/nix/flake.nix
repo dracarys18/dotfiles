@@ -28,6 +28,10 @@
       url = "github:dracarys18/yabai/macos27";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    skhd = {
+      url = "github:dracarys18/skhd";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     kubectl-aliases = {
       url = "github:ahmetb/kubectl-aliases";
       flake = false;
