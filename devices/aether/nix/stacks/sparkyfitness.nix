@@ -25,7 +25,6 @@ in
     "sparkyfitness/app_db_password" = fromFile "app_db_password";
     "sparkyfitness/api_encryption_key" = fromFile "api_encryption_key";
     "sparkyfitness/better_auth_secret" = fromFile "better_auth_secret";
-    "sparkyfitness/deepseek_api_key" = fromFile "deepseek_api_key";
   };
 
   sops.templates."sparkyfitness.env" = {
@@ -43,7 +42,6 @@ in
       SPARKY_FITNESS_OIDC_PROVIDER_NAME=Authelia
       SPARKY_FITNESS_OIDC_SCOPE=openid email profile
       SPARKY_FITNESS_OIDC_AUTO_REGISTER=true
-      DEEPSEEK_API_KEY=${config.sops.placeholder."sparkyfitness/deepseek_api_key"}
     '';
   };
 
