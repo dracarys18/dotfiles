@@ -1,9 +1,9 @@
-{ config, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 let
   d = "/var/lib/stacks/sparkyfitness";
   serverPort = 3010;
-  frontendPort = 3670;
+  system = pkgs.stdenv.hostPlatform.system;
 
   fromFile = key: {
     sopsFile = ../secrets/sparkyfitness.yaml;
@@ -12,13 +12,11 @@ let
   };
 in
 {
-  services.caddy.virtualHosts."fit.${config.homelab.domain}".extraConfig = "import proxy ${toString frontendPort}";
+  imports = [ inputs.sparkyfitness.nixosModules.default ];
 
   systemd.tmpfiles.rules = [
     "d ${d} 0755 root root -"
-    "d ${d}/uploads 0755 1000 1000 -"
-    "d ${d}/backups 0755 1000 1000 -"
-    "d ${d}/temp 0755 1000 1000 -"
+    "Z ${d}/uploads 0750 sparkyfitness sparkyfitness -"
   ];
 
   sops.secrets = {
@@ -28,7 +26,7 @@ in
   };
 
   sops.templates."sparkyfitness.env" = {
-    restartUnits = [ "podman-sparkyfitness-server.service" ];
+    restartUnits = [ "sparkyfitness.service" ];
     content = ''
       SPARKY_FITNESS_DB_PASSWORD=${config.sops.placeholder."postgres-apps/sparky_password"}
       SPARKY_FITNESS_APP_DB_PASSWORD=${config.sops.placeholder."sparkyfitness/app_db_password"}
@@ -42,51 +40,70 @@ in
       SPARKY_FITNESS_OIDC_PROVIDER_NAME=Authelia
       SPARKY_FITNESS_OIDC_SCOPE=openid email profile
       SPARKY_FITNESS_OIDC_AUTO_REGISTER=true
+      WEB_SEARCH_PROVIDER=searxng
+      SEARXNG_URL=https://search.${config.homelab.domain}
     '';
   };
 
-  virtualisation.oci-containers.containers = {
-    sparkyfitness-server = {
-      image = "codewithcj/sparkyfitness_server@sha256:2f064604c2034fa5953cb3e17651aad32e8a9f8362895500cd5d188376215b3a";
-      dependsOn = [ "postgres" ];
-      environment = {
-        SPARKY_FITNESS_DB_HOST = "postgres";
-        SPARKY_FITNESS_DB_PORT = "5432";
-        SPARKY_FITNESS_DB_NAME = "sparkyfitness_db";
-        SPARKY_FITNESS_DB_USER = "sparky";
-        SPARKY_FITNESS_APP_DB_USER = "sparky_app";
-        SPARKY_FITNESS_FRONTEND_URL = "https://fit.${config.homelab.domain}";
-        SPARKY_FITNESS_SERVER_PORT = toString serverPort;
-        SPARKY_FITNESS_DISABLE_SIGNUP = "false";
-        SPARKY_FITNESS_ADMIN_EMAIL = "karthihegde@${config.homelab.domain}";
-        SPARKY_FITNESS_LOG_LEVEL = "ERROR";
-        SPARKY_FITNESS_CUSTOM_UPLOADS_DIRECTORY = "/app/uploads";
-        SPARKY_FITNESS_CUSTOM_BACKUP_DIRECTORY = "/data/backups";
-        SPARKY_FITNESS_CUSTOM_TEMP_DIRECTORY = "/data/temp";
-        NODE_ENV = "production";
-        TZ = "Asia/Kolkata";
-      };
-      environmentFiles = [ config.sops.templates."sparkyfitness.env".path ];
-      volumes = [
-        "${d}/uploads:/app/uploads"
-        "${d}/backups:/data/backups"
-        "${d}/temp:/data/temp"
-        "${./sparkyfitness/foodPhotoEstimationService.ts}:/app/SparkyFitnessServer/services/foodPhotoEstimationService.ts:ro"
-      ];
+  services.sparkyfitness = {
+    enable = true;
+    backendPackage = inputs.sparkyfitness.packages.${system}.sparkyfitness-server;
+    frontendPackage = inputs.sparkyfitness.packages.${system}.sparkyfitness-frontend;
+    stateDir = d;
+    port = serverPort;
+    logLevel = "ERROR";
+    frontendUrl = "https://fit.${config.homelab.domain}";
+    environmentFile = config.sops.templates."sparkyfitness.env".path;
+    database = {
+      createLocally = false;
+      host = "127.0.0.1";
+      port = 5432;
+      name = "sparkyfitness_db";
+      user = "sparky";
+      appUser = "sparky_app";
     };
-
-    sparkyfitness = {
-      image = "codewithcj/sparkyfitness@sha256:2e9f8cc0c54229992439177f8a8744bdb95de6d61f0246af2a3214d393010e89";
-      dependsOn = [ "sparkyfitness-server" ];
-      environment = {
-        SPARKY_FITNESS_FRONTEND_URL = "https://fit.${config.homelab.domain}";
-        SPARKY_FITNESS_SERVER_HOST = "sparkyfitness-server";
-        SPARKY_FITNESS_SERVER_PORT = toString serverPort;
-        PUID = "1000";
-        GUID = "1000";
-      };
-      ports = [ "127.0.0.1:${toString frontendPort}:80" ];
+    nginx.enable = false;
+    extraEnvironment = {
+      SPARKY_FITNESS_DISABLE_SIGNUP = "false";
+      SPARKY_FITNESS_ADMIN_EMAIL = "karthihegde@${config.homelab.domain}";
+      TZ = "Asia/Kolkata";
     };
   };
 
+  services.caddy.virtualHosts."fit.${config.homelab.domain}".extraConfig = ''
+    encode zstd gzip
+    root * ${config.services.sparkyfitness.frontendPackage}
+
+    handle /api/* {
+      reverse_proxy 127.0.0.1:${toString serverPort} {
+        flush_interval -1
+      }
+    }
+
+    handle /mcp* {
+      reverse_proxy 127.0.0.1:${toString serverPort} {
+        flush_interval -1
+      }
+    }
+
+    handle /uploads/* {
+      reverse_proxy 127.0.0.1:${toString serverPort}
+    }
+
+    handle_path /health-data/* {
+      rewrite * /api/health-data{uri}
+      reverse_proxy 127.0.0.1:${toString serverPort}
+    }
+
+    handle /assets/* {
+      header Cache-Control "public, no-transform, immutable"
+      file_server
+    }
+
+    handle {
+      try_files {path} {path}/ /index.html
+      file_server
+      header Cache-Control "no-cache, no-store, must-revalidate"
+    }
+  '';
 }

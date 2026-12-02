@@ -15,6 +15,7 @@
     ./searchxng.nix
     ./shiori.nix
     ./sparkyfitness.nix
+    ./ollama.nix
     ./bentopdf.nix
     ./tangled.nix
   ];

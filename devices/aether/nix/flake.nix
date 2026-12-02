@@ -19,6 +19,10 @@
       url = "github:nix-community/nixvim/nixos-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sparkyfitness = {
+      url = "github:dracarys18/SparkyFitness";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

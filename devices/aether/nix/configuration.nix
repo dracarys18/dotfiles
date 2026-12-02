@@ -37,13 +37,6 @@
 
     "podman-tailscale".serviceConfig.RuntimeDirectory = lib.mkForce "podman-tailscale";
 
-    ollama = {
-      unitConfig.StartLimitIntervalSec = 0;
-      serviceConfig = {
-        Restart = "on-failure";
-        RestartSec = "2s";
-      };
-    };
 
     openrgb-ram = {
       description = "switch off the Corsair DIMM RGB";
@@ -219,10 +212,6 @@
 
   services.tailscale.enable = true;
 
-  services.ollama = {
-    enable = true;
-    host = "10.88.0.1";
-  };
 
   nix.settings = {
     experimental-features = [
