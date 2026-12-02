@@ -38,7 +38,7 @@ password = "@BLUESKY_PASSWORD@"
 type = "ollama"
 enabled = true
 [platforms.embedder.settings]
-embedding_model = "bge-m3"
+embedding_model = "hf.co/gpustack/bge-m3-GGUF:Q8_0"
 
 [platforms.reranker]
 type = "rerank"
