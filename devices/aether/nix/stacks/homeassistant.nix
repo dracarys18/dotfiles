@@ -72,7 +72,7 @@ let
                 order by s.start_ts desc limit 1) a
           cross join (select s.sum from statistics s join statistics_meta m on m.id = s.metadata_id
                 where m.statistic_id = 'sensor.smart_wi_fi_plug_energy'
-                  and s.start_ts < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata') - interval '1 month')
+                  and s.start_ts < extract(epoch from ((date_trunc('month', now() at time zone 'Asia/Kolkata') - interval '1 month') at time zone 'Asia/Kolkata'))
                 order by s.start_ts desc limit 1) b
 
     rest:
