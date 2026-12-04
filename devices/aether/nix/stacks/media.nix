@@ -120,7 +120,7 @@ in
     };
 
     tailscale = {
-      image = "tailscale/tailscale@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4";
+      image = "tailscale/tailscale@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4";
       environment = {
         TS_EXTRA_ARGS = "--exit-node=100.110.81.102 --accept-routes --exit-node-allow-lan-access --accept-dns=false";
         TS_STATE_DIR = "/var/lib/tailscale";

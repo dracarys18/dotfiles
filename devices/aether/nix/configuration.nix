@@ -9,6 +9,7 @@
   imports = [
     ./firewall.nix
     ./hardware.nix
+    ./tailscale.nix
     ./stacks
   ];
 
@@ -209,9 +210,6 @@
     "firewire-ohci"
     "firewire-sbp2"
   ];
-
-  services.tailscale.enable = true;
-
 
   nix.settings = {
     experimental-features = [

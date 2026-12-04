@@ -23,6 +23,7 @@
       url = "github:dracarys18/SparkyFitness";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
 
   outputs =

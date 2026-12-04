@@ -12,6 +12,7 @@ in
     ./intelligence.nix
     ./secrets.nix
     ./yabai.nix
+    ./tailscale.nix
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -23,11 +24,6 @@ in
   users.users.${user}.home = "/Users/${user}";
 
   fonts.packages = [ pkgs.nerd-fonts.hasklug ];
-
-  services.tailscale = {
-    enable = true;
-    overrideLocalDns = true;
-  };
 
   networking = {
     hostName = "athena";
