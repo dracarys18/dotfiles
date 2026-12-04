@@ -128,22 +128,6 @@ filters:
     url: https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/domains.wildcards
     name: 1Hosts Lite
     id: 16
-  - enabled: true
-    url: https://raw.githubusercontent.com/gieljnssns/Social-media-Blocklists/refs/heads/master/pihole-facebook.txt
-    name: facebook
-    id: 4
-  - enabled: true
-    url: https://raw.githubusercontent.com/gieljnssns/Social-media-Blocklists/refs/heads/master/pihole-instagram.txt
-    name: instagram
-    id: 5
-  - enabled: true
-    url: https://raw.githubusercontent.com/JackCuthbert/pihole-twitter/refs/heads/main/pihole-twitter.txt
-    name: twitter
-    id: 6
-  - enabled: true
-    url: https://raw.githubusercontent.com/JackCuthbert/pihole-reddit/refs/heads/main/pihole-reddit.txt
-    name: reddit
-    id: 7
 whitelist_filters: []
 user_rules: []
 dhcp:
@@ -176,6 +160,7 @@ filtering:
       - tiktok
       - snapchat
       - reddit
+      - linkedin
   protection_disabled_until: null
   safe_search:
     enabled: false
@@ -221,6 +206,7 @@ clients:
         - fd7a:115c:a1e0::f52d:c72e
       uid: c806b6b1-67fa-455f-9274-0ddc69023d17
       use_global_settings: true
+      use_global_blocked_services: true
     - name: athena
       ids:
         - 192.168.0.35
@@ -228,6 +214,7 @@ clients:
         - fd7a:115c:a1e0::322d:8e2b
       uid: 9a5603d8-6d19-4222-b34b-ebff3ba62a0f
       use_global_settings: true
+      use_global_blocked_services: true
     - name: ipad
       ids:
         - 192.168.0.157
@@ -236,6 +223,7 @@ clients:
         - fd7a:115c:a1e0::f001:b415
       uid: add9333a-10f9-4fd3-ad2a-4a7754a2285c
       use_global_settings: true
+      use_global_blocked_services: true
     - name: pixel
       ids:
         - 192.168.0.22
@@ -244,23 +232,27 @@ clients:
         - fd7a:115c:a1e0::4236:c730
       uid: 963ed7aa-1f53-49b2-a66f-7def075dae03
       use_global_settings: true
+      use_global_blocked_services: true
     - name: archmaestro
       ids:
         - 192.168.0.148
       uid: 4f3b1c2a-0d61-4a7e-9a2e-6b7f1c8d5e21
       use_global_settings: true
+      use_global_blocked_services: true
     - name: stand-lamp
       ids:
         - 98:77:d5:fc:b3:26
         - 192.168.0.15
       uid: 7c2e9f14-58aa-4b33-8d1f-2a6c9b0e4f73
       use_global_settings: true
+      use_global_blocked_services: true
     - name: desk-lamp
       ids:
         - 98:77:d5:74:ba:34
         - 192.168.0.78
       uid: b1d4a6e8-3f27-4c59-a0b6-5e8c2d7f1a94
       use_global_settings: true
+      use_global_blocked_services: true
     - name: smart-plug
       ids:
         - 192.168.0.114
@@ -268,6 +260,7 @@ clients:
         - fe80::5a04:4fff:fe27:e135
       uid: 2e7c4a91-6b13-4d8f-b52a-9c0e7f13d682
       use_global_settings: true
+      use_global_blocked_services: true
 log:
   enabled: true
   file: ""
