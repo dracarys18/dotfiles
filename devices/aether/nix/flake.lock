@@ -192,11 +192,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796212327,
-        "narHash": "sha256-02rfc4zDOi2TfjYNp2rR0eWVRapYDkAqUa56CpQMEgI=",
+        "lastModified": 1796377659,
+        "narHash": "sha256-rm7IfehfAsbcs0HbJuOqIux4Lqk6O9adtjZtyWiM6CY=",
         "owner": "dracarys18",
         "repo": "SparkyFitness",
-        "rev": "d669107b862e1859b6d1ebb03233288a41f4bfef",
+        "rev": "94ba0f6fa9c7c1d16fd0667664f5ec781b0dbefa",
         "type": "github"
       },
       "original": {

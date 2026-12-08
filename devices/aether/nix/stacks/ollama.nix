@@ -1,4 +1,7 @@
-{ ... }:
+{
+  lib,
+  ...
+}:
 
 {
   services.ollama = {
@@ -13,6 +16,21 @@
     serviceConfig = {
       Restart = "on-failure";
       RestartSec = "2s";
+    };
+  };
+
+  systemd.services.ollama-model-loader = {
+    wantedBy = lib.mkForce [ ];
+    after = [ "podman-adguardhome.service" ];
+    restartIfChanged = false;
+    stopIfChanged = false;
+  };
+
+  systemd.timers.ollama-model-loader = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "5min";
+      Unit = "ollama-model-loader.service";
     };
   };
 }
