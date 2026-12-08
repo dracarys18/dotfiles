@@ -93,28 +93,4 @@ in
     restartTriggers = [ ./adguardhome/AdGuardHome.yaml ];
     after = [ "tailscaled.service" ];
   };
-
-  systemd.services.adguardhome-resolver-pin = {
-    wantedBy = [ "multi-user.target" ];
-    requires = [ "podman-adguardhome.service" ];
-    after = [ "podman-adguardhome.service" ];
-    partOf = [ "podman-adguardhome.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      TimeoutStartSec = 60;
-    };
-    script = ''
-      set -eu
-      until ${pkgs.openssl}/bin/openssl s_client \
-        -connect 127.0.0.1:853 \
-        -servername adguard.aether.internal \
-        -CAfile ${./adguardhome/dot-ca.pem} \
-        -verify_return_error \
-        </dev/null 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q 'Verify return code: 0 (ok)'; do
-        sleep 1
-      done
-      ${config.systemd.package}/bin/systemctl restart systemd-resolved.service
-    '';
-  };
 }

@@ -78,13 +78,9 @@
   services.resolved = {
     enable = true;
     settings.Resolve = {
-      DNS = [
-        "127.0.0.1#adguard.aether.internal"
-        "1.1.1.1#one.one.one.one"
-        "1.0.0.1#one.one.one.one"
-      ];
-      DNSOverTLS = "yes";
-      DNSSEC = "yes";
+      DNS = [ "127.0.0.1" ];
+      DNSOverTLS = "no";
+      DNSSEC = "no";
       Domains = [ "~." ];
     };
   };
@@ -108,11 +104,20 @@
         "1.1.1.1:53"
       ];
       server_names = [
+        "dnscry.pt-mumbai02-ipv4"
+        "dnscry.pt-mumbai02-ipv6"
         "quad9-dnscrypt-ip4-nofilter-pri"
         "quad9-dnscrypt-ip6-nofilter-pri"
       ];
-      static."quad9-dnscrypt-ip4-nofilter-pri".stamp = "sdns://AQcAAAAAAAAADTkuOS45LjEwOjg0NDMgZ8hHuMh1jNEgJFVDvnVnRt803x2EwAuMRwNo34Idhj4ZMi5kbnNjcnlwdC1jZXJ0LnF1YWQ5Lm5ldA";
-      static."quad9-dnscrypt-ip6-nofilter-pri".stamp = "sdns://AQcAAAAAAAAAElsyNjIwOmZlOjoxMF06ODQ0MyBnyEe4yHWM0SAkVUO-dWdG3zTfHYTAC4xHA2jfgh2GPhkyLmRuc2NyeXB0LWNlcnQucXVhZDkubmV0";
+      sources.public-resolvers = {
+        urls = [
+          "https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md"
+          "https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md"
+        ];
+        cache_file = "/var/cache/dnscrypt-proxy/public-resolvers.md";
+        minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
+        refresh_delay = 72;
+      };
     };
   };
 

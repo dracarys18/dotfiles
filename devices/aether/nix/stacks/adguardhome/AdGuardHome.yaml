@@ -104,7 +104,8 @@ tls:
 querylog:
   dir_path: ""
   ignored: []
-  interval: 90d
+  interval: 6h
+  size_mb: 50
   size_memory: 1000
   enabled: true
   ignored_enabled: false
@@ -129,7 +130,14 @@ filters:
     name: 1Hosts Lite
     id: 16
 whitelist_filters: []
-user_rules: []
+user_rules:
+  - '@@||1337x.to^'
+  - '@@||nyaa.si^'
+  - '@@||kickass.torrentbay.st^'
+  - '@@||kickasstorrents.to^'
+  - '@@||thepiratebay.org^'
+  - '@@||acg.rip^'
+  - '@@||mikanani.me^'
 dhcp:
   enabled: false
   interface_name: ""
