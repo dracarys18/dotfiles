@@ -76,6 +76,15 @@
           type: prowlarr
           url: http://prowlarr:9696
           key: {{HOMEPAGE_VAR_PROWLARR_KEY}}
+    - Bazarr:
+        href: http://192.168.0.179:6767/
+        description: Subtitles for Sonarr and Radarr
+        icon: bazarr.png
+        siteMonitor: http://bazarr:6767/
+        widget:
+          type: bazarr
+          url: http://bazarr:6767
+          key: {{HOMEPAGE_VAR_BAZARR_KEY}}
     - Jellyfin:
         href: https://media.karthihegde.dev/
         description: Films and TV
