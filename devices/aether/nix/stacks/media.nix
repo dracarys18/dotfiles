@@ -51,6 +51,7 @@ in
     "d ${d}/config/radarr 0755 root root -"
     "d ${d}/config/sonarr 0755 root root -"
     "d ${d}/config/prowlarr 0755 root root -"
+    "d ${d}/config/bazarr 0755 root root -"
     "d ${d}/config/qbittorrent 0755 root root -"
     "d ${d}/config/seerr 0775 1000 1000 -"
     "d ${d}/config/tailscale 0755 root root -"
@@ -59,6 +60,8 @@ in
     "d ${d}/data/media/movies 0775 1000 1000 -"
     "d ${d}/data/media/tv 0775 1000 1000 -"
     "d ${d}/data/downloads 0775 1000 1000 -"
+    "d ${d}/data/downloads/movies 0775 1000 1000 -"
+    "d ${d}/data/downloads/tv 0775 1000 1000 -"
   ];
 
   sops.templates."seerr-db.env" = {
@@ -119,6 +122,20 @@ in
       ports = [ "127.0.0.1:9696:9696" ];
     };
 
+    bazarr = {
+      image = "lscr.io/linuxserver/bazarr@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6";
+      environment = linuxserverEnv;
+      dependsOn = [
+        "radarr"
+        "sonarr"
+      ];
+      volumes = [
+        "${d}/config/bazarr:/config"
+        "${d}/data/media:/data/media"
+      ];
+      ports = [ "127.0.0.1:6767:6767" ];
+    };
+
     tailscale = {
       image = "tailscale/tailscale@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4";
       environment = {
@@ -155,7 +172,7 @@ in
       };
       volumes = [
         "${d}/config/qbittorrent:/config"
-        "${d}/data/downloads:/data/downloads"
+        "${d}/data:/data"
         "${resolvConf}:/etc/resolv.conf:ro"
       ];
       dependsOn = [ "tailscale" ];
