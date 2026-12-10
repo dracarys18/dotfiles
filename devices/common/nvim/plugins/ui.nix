@@ -1,19 +1,19 @@
 {
-  plugins = {
-    web-devicons.enable = true;
-    which-key.enable = true;
-    todo-comments.enable = true;
-    colorizer.enable = true;
-    fidget.enable = true;
-
-    bufferline = {
-      enable = true;
-      settings.options.diagnostics = "nvim_lsp";
+  vim = {
+    visuals = {
+      nvim-web-devicons.enable = true;
+      fidget-nvim.enable = true;
     };
 
-    lualine = {
+    binds.whichKey.enable = true;
+    notes.todo-comments.enable = true;
+    ui.colorizer.enable = true;
+
+    tabline.nvimBufferline.enable = true;
+
+    statusline.lualine = {
       enable = true;
-      settings = {
+      setupOpts = {
         options = {
           icons_enabled = true;
           theme = "auto";
@@ -78,5 +78,4 @@
       };
     };
   };
-
 }

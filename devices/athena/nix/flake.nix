@@ -7,7 +7,6 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    crates-nix.url = "github:uttarayan21/crates.nix";
     hades = {
       url = "path:/Users/karthihegde/Projects/hades";
       flake = false;
@@ -36,8 +35,8 @@
       url = "github:ahmetb/kubectl-aliases";
       flake = false;
     };
-    nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+    nvf = {
+      url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vellum = {

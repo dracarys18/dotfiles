@@ -1,12 +1,11 @@
-{ config, ... }:
+{ pkgs, ... }:
 
 {
-  plugins.treesitter = {
+  vim.treesitter = {
     enable = true;
-    highlight.enable = true;
     indent.enable = false;
-    folding.enable = false;
-    grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
+
+    grammars = with pkgs.vimPlugins.nvim-treesitter.grammarPlugins; [
       bash
       c
       cmake
@@ -33,7 +32,14 @@
       yaml
       zig
     ];
-  };
 
-  extraFiles."queries/markdown/injections.scm".source = ../queries/markdown/injections.scm;
+    queries = [
+      {
+        type = "injections";
+        loadtype = "overwrite";
+        filetypes = [ "markdown" ];
+        query = builtins.readFile ../queries/markdown/injections.scm;
+      }
+    ];
+  };
 }

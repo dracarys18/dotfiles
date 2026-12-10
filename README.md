@@ -13,6 +13,7 @@ nix-darwin, NixOS and Home Manager for two machines, one repo.
 
 - `devices/athena/nix` — flake, `darwin/` (system) and `home/` (user) for the Mac
 - `devices/aether/nix` — flake, `stacks/` (one module per service) and `secrets/` (sops) for the server
+- `devices/common/` — `nvim/` and `home/` modules both machines import (shell, tmux, git, neovim)
 - `config/` — configs for various tools (firefox, vicinae, jellyfin-desktop, obs)
 
 ## Fresh machine

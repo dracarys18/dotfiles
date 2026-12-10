@@ -1,20 +1,26 @@
+{ lib, ... }:
+
 {
-  plugins.blink-cmp = {
+  vim.autocomplete.blink-cmp = {
     enable = true;
-    settings = {
+    setupOpts = {
       keymap = {
         preset = "super-tab";
         "<CR>" = [
           "accept"
           "fallback"
         ];
-        "<A-y>" = {
-          __raw = "require(\"minuet\").make_blink_map()";
-        };
+        "<A-y>" = [
+          (lib.generators.mkLuaInline ''
+            function(cmp)
+              return require("minuet").make_blink_map()[1](cmp)
+            end
+          '')
+        ];
       };
       appearance.nerd_font_variant = "mono";
       sources = {
-        default = [
+        default = lib.mkForce [
           "lsp"
           "path"
           "buffer"

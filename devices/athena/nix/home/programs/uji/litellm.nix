@@ -1,4 +1,9 @@
+{ config, ... }:
+
 {
+  xdg.configFile."fish/conf.d/litellm.fish".source =
+    config.lib.file.mkOutOfStoreSymlink "/run/secrets/rendered/litellm.fish";
+
   programs.uji.pluginFiles.litellm = ''
     local BASE_URL = os.getenv("LITELLM_BASE_URL") or "http://localhost:4000"
     local KEY = os.getenv("LITELLM_API_KEY") or ""

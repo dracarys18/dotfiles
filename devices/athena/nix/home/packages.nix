@@ -15,12 +15,7 @@ let
 in
 {
   home.packages = with pkgs; [
-    ripgrep
-    jq
-    fastfetch
-    tokei
     witr
-    glow
     vhs
 
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -61,13 +56,11 @@ in
 
     android-tools
 
-    gh
     _1password-cli
     sops
     age
     gnupg
     gnused
-    wget
     inetutils
     croc
     cloudflared

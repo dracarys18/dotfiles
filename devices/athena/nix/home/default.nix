@@ -1,8 +1,8 @@
-{ config, inputs, ... }:
+{ config, inputs, pkgs, ... }:
 
 {
   imports = [
-    inputs.nixvim.homeModules.nixvim
+    ../../../common/home
     ./programs
     ./packages.nix
     ./catppuccin.nix
@@ -21,16 +21,12 @@
   targets.darwin.copyApps.enable = false;
   targets.darwin.linkApps.enable = true;
 
-  programs.nixvim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-    imports = [
-      ./nvim
-      inputs.vellum.nixvimModules.default
-    ];
-    nixpkgs.source = inputs.nixpkgs;
+  programs.nvf.settings.vim = {
+    extraPlugins.vellum = {
+      package = inputs.vellum.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      setup = "require('vellum').setup({})";
+    };
+    extraPackages = [ pkgs.nodejs ];
   };
 
   _module.args.writable =
