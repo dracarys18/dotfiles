@@ -9,7 +9,16 @@
     notes.todo-comments.enable = true;
     ui.colorizer.enable = true;
 
-    tabline.nvimBufferline.enable = true;
+    tabline.nvimBufferline = {
+      enable = true;
+
+      setupOpts.options = {
+        numbers = "none";
+        sort_by = "id";
+        hover.enabled = false;
+        indicator.style = "icon";
+      };
+    };
 
     statusline.lualine = {
       enable = true;
