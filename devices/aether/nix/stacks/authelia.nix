@@ -20,6 +20,7 @@ let
     sparkyfitness = "fit_users";
     radarr = "radarr_users";
     sonarr = "sonarr_users";
+    grafana = "metrics_users";
   };
 
   lanV4 =
@@ -107,6 +108,11 @@ in
         key = "oidc_sparkyfitness_secret";
         mode = "0400";
       };
+      "authelia/oidc_grafana_secret" = {
+        sopsFile = ../secrets/authelia.yaml;
+        key = "oidc_grafana_secret";
+        mode = "0400";
+      };
       "authelia/jellyfin_client_secret_hash" = {
         sopsFile = ../secrets/authelia.yaml;
         key = "jellyfin_client_secret_hash";
@@ -158,6 +164,7 @@ in
         "@SPARKYFITNESS_CLIENT_SECRET@"
         "@RADARR_CLIENT_SECRET@"
         "@SONARR_CLIENT_SECRET@"
+        "@GRAFANA_CLIENT_SECRET@"
         "@OIDC_ISSUER_PRIVATE_KEY@"
         "@LLDAP_PASSWORD@"
         "@STORAGE_PASSWORD@"
@@ -173,6 +180,7 @@ in
         config.sops.placeholder."authelia/sparkyfitness_client_secret_hash"
         config.sops.placeholder."authelia/radarr_client_secret_hash"
         config.sops.placeholder."authelia/sonarr_client_secret_hash"
+        config.sops.placeholder."authelia/oidc_grafana_secret"
         config.sops.placeholder."authelia/oidc_issuer_private_key"
         config.sops.placeholder."lldap/admin_password"
         config.sops.placeholder."postgres-apps/authelia_password"

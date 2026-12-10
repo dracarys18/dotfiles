@@ -241,11 +241,9 @@
     age.keyFile = "/var/lib/sops-nix/key.txt";
     validateSopsFiles = false;
     secrets = lib.genAttrs [
-      "beszel"
-      "beszel-agent"
       "caddy"
       "cartero"
-      "gatus"
+      "grafana"
       "homepage"
       "media"
       "obsidian"

@@ -1,0 +1,20 @@
+apiVersion: 1
+
+templates:
+  - orgId: 1
+    name: aether.discord.title
+    template: |
+      {{ define "aether.discord.title" -}}
+      {{ if eq .Status "firing" }}🔴{{ else }}🟢{{ end }} {{ .Status | title }} · karthihegde.dev
+      {{- end }}
+
+  - orgId: 1
+    name: aether.discord.message
+    template: |
+      {{ define "aether.discord.message" -}}
+      {{ range .Alerts -}}
+      **{{ .Labels.alertname }}**{{ if .Labels.severity }} · {{ .Labels.severity }}{{ end }}
+      {{ .Annotations.summary }}{{ if .Labels.instance }}
+      `{{ .Labels.instance }}`{{ end }}
+      {{ end -}}
+      {{- end }}

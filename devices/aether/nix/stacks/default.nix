@@ -5,11 +5,10 @@
     ./caddy.nix
     ./cartero.nix
     ./domain.nix
-    ./gatus.nix
+    ./grafana.nix
     ./homeassistant.nix
     ./homepage.nix
     ./media.nix
-    ./observability.nix
     ./postgres.nix
     ./obsidian.nix
     ./searchxng.nix

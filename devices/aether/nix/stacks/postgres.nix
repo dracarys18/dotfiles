@@ -54,13 +54,6 @@ let
       extensions = [ ];
     }
     {
-      role = "gatus";
-      database = "gatus";
-      password = config.sops.placeholder."postgres-apps/gatus_password";
-      createrole = false;
-      extensions = [ ];
-    }
-    {
       role = "seerr";
       database = "seerr";
       password = config.sops.placeholder."postgres-apps/seerr_password";
@@ -138,11 +131,6 @@ in
     "postgres-apps/shiori_password" = {
       sopsFile = ../secrets/postgres-apps.yaml;
       key = "shiori_password";
-      mode = "0400";
-    };
-    "postgres-apps/gatus_password" = {
-      sopsFile = ../secrets/postgres-apps.yaml;
-      key = "gatus_password";
       mode = "0400";
     };
     "postgres-apps/seerr_password" = {
