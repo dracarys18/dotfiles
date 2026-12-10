@@ -152,7 +152,7 @@ in
     };
 
     cloudflare-tunnel = {
-      image = "cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6";
+      image = "cloudflare/cloudflared@sha256:a6be94f4f1c8099e26560097c16155037e23764ac60c1bfb1274a1bf3a01a096";
       cmd = [
         "tunnel"
         "--no-autoupdate"

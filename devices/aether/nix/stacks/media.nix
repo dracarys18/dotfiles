@@ -153,8 +153,6 @@ in
       ports = [
         "127.0.0.1:8080:8080"
         "127.0.0.1:8118:8118"
-        "6881:6881"
-        "6881:6881/udp"
       ];
       extraOptions = [
         "--hostname=qbittorrent-vpn"

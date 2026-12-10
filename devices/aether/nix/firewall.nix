@@ -16,11 +16,8 @@ in
   networking.firewall = {
     enable = true;
 
-    allowedTCPPorts = [ 6881 ];
-    allowedUDPPorts = [
-      6881
-      41641
-    ];
+    allowedTCPPorts = [ ];
+    allowedUDPPorts = [ 41641 ];
 
     extraCommands = ''
       iptables -A nixos-fw -i tailscale0 -s 100.64.0.0/10 -p tcp -m multiport --dports 22,80,443 -j nixos-fw-accept

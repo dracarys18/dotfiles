@@ -4,13 +4,14 @@ set -euo pipefail
 src=/var/lib/stacks/tangled/src
 git=/etc/profiles/per-user/karthihegde/bin/git
 podman=/run/current-system/sw/bin/podman
+commit=6cc0cc18c640466408d8ebd0b539fdeeb72dcdab
 
 if [ ! -d "$src/.git" ]; then
-  "$git" clone --depth 1 https://tangled.org/tangled.org/core "$src"
-else
-  "$git" -C "$src" fetch --depth 1 origin master
-  "$git" -C "$src" reset --hard origin/master
+  "$git" init -q "$src"
+  "$git" -C "$src" remote add origin https://tangled.org/tangled.org/core
 fi
+"$git" -C "$src" fetch --depth 1 origin "$commit"
+"$git" -C "$src" reset --hard FETCH_HEAD
 
 containerfile="$src/knot2/Containerfile"
 sed -i '/^COPY knot2\/lexicons/d' "$containerfile"
