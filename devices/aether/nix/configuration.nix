@@ -236,6 +236,13 @@
     ];
   };
 
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8192;
+    }
+  ];
+
   sops = {
     useSystemdActivation = true;
     age.keyFile = "/var/lib/sops-nix/key.txt";
