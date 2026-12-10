@@ -1,3 +1,63 @@
+- System:
+    - CPU:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: cpu-busy
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=20&kiosk&theme=dark
+          classes: h-40
+    - Load:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: sys-load
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=155&kiosk&theme=dark
+          classes: h-40
+    - Memory:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: ram-used
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=16&kiosk&theme=dark
+          classes: h-40
+    - Swap:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: swap-used
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=21&kiosk&theme=dark
+          classes: h-40
+    - Disk:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: root-fs
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=154&kiosk&theme=dark
+          classes: h-40
+
+- Metrics:
+    - CPU:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: cpu
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=77&kiosk&theme=dark&refresh=30s
+          classes: h-40
+    - Memory:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: memory
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=78&kiosk&theme=dark&refresh=30s
+          classes: h-40
+    - Network:
+        href: https://metrics.karthihegde.dev/d/rYdddlPWk/node-exporter-full
+        widget:
+          type: iframe
+          name: network
+          src: https://metrics.karthihegde.dev/d-solo/rYdddlPWk/node-exporter-full?panelId=74&kiosk&theme=dark&refresh=30s
+          classes: h-40
+
 - Tools:
     - AdGuard Home:
         href: https://dns.karthihegde.dev/
@@ -25,11 +85,11 @@
         icon: bentopdf.png
         siteMonitor: https://pdf.karthihegde.dev/
 
-    - Beszel:
+    - Grafana:
         href: https://metrics.karthihegde.dev/
-        description: CPU, memory and disk history
-        icon: beszel.png
-        siteMonitor: https://metrics.karthihegde.dev/
+        description: Metrics, probes and alerts
+        icon: grafana.png
+        siteMonitor: https://metrics.karthihegde.dev/api/health
     - SparkyFitness:
         href: https://fit.karthihegde.dev/
         description: Fitness and nutrition tracking

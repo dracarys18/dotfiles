@@ -1,8 +1,63 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   d = "/var/lib/stacks/homepage";
   cfg = ./homepage;
+
+  yaml = pkgs.formats.yaml { };
+
+  settings = {
+    theme = "dark";
+    color = "zinc";
+    headerStyle = "clean";
+    cardStyle = "hairline";
+    blockStyle = "refined";
+    useEqualHeights = true;
+    maxGroupColumns = 5;
+    providers = {
+      openweathermap = "openweathermapapikey";
+      weatherapi = "weatherapiapikey";
+    };
+    layout = {
+      System.style = "row";
+      System.columns = 5;
+      Metrics.style = "row";
+      Metrics.columns = 5;
+      Tools.style = "row";
+      Tools.columns = 5;
+    };
+    statusStyle = "dot";
+  };
+
+  customCss = ''
+    html.dark {
+      --bg-color: 0 0 0;
+    }
+
+    html.dark .service-card {
+      background-color: rgb(255 255 255 / 4%);
+      border-radius: 10px;
+    }
+
+    html.dark .service-card:hover {
+      background-color: rgb(255 255 255 / 8%);
+    }
+
+    html.dark input {
+      background-color: rgb(255 255 255 / 4%);
+      border: 1px solid rgb(255 255 255 / 8%);
+      border-radius: 10px;
+    }
+
+    html.dark input:focus {
+      border-color: rgb(255 255 255 / 20%);
+    }
+
+    html.dark .service-group-name {
+      color: rgb(255 255 255 / 55%);
+      letter-spacing: 0.04em;
+    }
+  '';
 in
 {
   services.caddy.virtualHosts."home.${config.homelab.domain}".extraConfig = "import proxy 3669";
@@ -22,11 +77,10 @@ in
     environmentFiles = [ config.sops.secrets."homepage".path ];
     volumes = [
       "${cfg}/services.yaml:/app/config/services.yaml:ro"
-      "${cfg}/settings.yaml:/app/config/settings.yaml:ro"
-      "${cfg}/widgets.yaml:/app/config/widgets.yaml:ro"
-      "${cfg}/bookmarks.yaml:/app/config/bookmarks.yaml:ro"
-      "${cfg}/custom.css:/app/config/custom.css:ro"
-      "${cfg}/custom.js:/app/config/custom.js:ro"
+      "${yaml.generate "settings.yaml" settings}:/app/config/settings.yaml:ro"
+      "${yaml.generate "widgets.yaml" [ ]}:/app/config/widgets.yaml:ro"
+      "${yaml.generate "bookmarks.yaml" [ ]}:/app/config/bookmarks.yaml:ro"
+      "${pkgs.writeText "custom.css" customCss}:/app/config/custom.css:ro"
       "${./homepage-cartero.png}:/app/public/images/cartero.png:ro"
       "${d}/logs:/app/config/logs"
       "/run/podman/podman.sock:/var/run/docker.sock:ro"
