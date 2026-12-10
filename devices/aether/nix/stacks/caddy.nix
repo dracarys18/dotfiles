@@ -18,6 +18,13 @@ let
       import auth
       reverse_proxy 127.0.0.1:{args[0]}
     }
+
+    (gated-user) {
+      import auth
+      reverse_proxy 127.0.0.1:{args[0]} {
+        header_up X-Forwarded-User {http.auth.user.id}
+      }
+    }
   '';
 
 in

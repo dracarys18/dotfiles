@@ -41,7 +41,7 @@ in
 
   services.caddy.virtualHosts."radarr.${config.homelab.domain}".extraConfig = "import gated 7878";
   services.caddy.virtualHosts."sonarr.${config.homelab.domain}".extraConfig = "import gated 8989";
-  services.caddy.virtualHosts."prowlarr.${config.homelab.domain}".extraConfig = "import gated 9696";
+  services.caddy.virtualHosts."prowlarr.${config.homelab.domain}".extraConfig = "import gated-user 9696";
   services.caddy.virtualHosts."torrent.${config.homelab.domain}".extraConfig = "import gated 8080";
 
   systemd.tmpfiles.rules = [
