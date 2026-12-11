@@ -107,7 +107,7 @@ in
     };
 
     cartero = {
-      image = "ghcr.io/dracarys18/cartero@sha256:3aad361e57b1b1b1725e941d18435a0b5f9c20121d35a49e5e7912e4b617e18c";
+      image = "ghcr.io/dracarys18/cartero@sha256:3af2cd3b7d898e23aa3845b80bc4b8e3469b2856c261fb95c21bfd8cbd892cc0";
       environment = {
         TZ = "UTC";
         OLLAMA_HOST = "http://host.docker.internal:11434";
