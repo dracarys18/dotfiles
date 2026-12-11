@@ -1,0 +1,19 @@
+--- a/pywizlight/bulb.py
++++ b/pywizlight/bulb.py
+@@ -4,6 +4,7 @@
+ import contextlib
+ import json
+ import logging
++import os
+ import time
+ from typing import Any, Callable, Dict, List, Optional, Tuple, Union, cast
+ 
+@@ -564,7 +565,7 @@
+         ip: str,
+         port: int = PORT,
+         mac: Optional[str] = None,
+-        signing_key: Optional[str] = None,
++        signing_key: Optional[str] = os.environ.get("WIZ_SIGNING_KEY"),
+     ) -> None:
+         """Create instance with the IP address of the bulb.
+ 

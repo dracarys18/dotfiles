@@ -3,13 +3,13 @@
 let
   d = "/var/lib/stacks/homeassistant";
 
-  pywizlight = pkgs.runCommand "pywizlight-0.6.3-signed" { } ''
+  pywizlight = pkgs.runCommand "pywizlight-0.6.7-env-signing" { } ''
     mkdir -p $out
     tar xzf ${pkgs.fetchurl {
-      url = "https://files.pythonhosted.org/packages/source/p/pywizlight/pywizlight-0.6.3.tar.gz";
-      hash = "sha256-ddobuuMhzVhlaTPox/oDXQywGSbqb/OT5dXoMqSPnYY=";
+      url = "https://files.pythonhosted.org/packages/source/p/pywizlight/pywizlight-0.6.7.tar.gz";
+      hash = "sha256-eX9E50ODSDXHZuSWq/eNbJxfE/od98TTRRl4NMHDeMc=";
     }} --strip-components=1 -C $out
-    patch -d $out -p1 < ${./homeassistant/pywizlight-signing.patch}
+    patch -d $out -p1 < ${./homeassistant/pywizlight-env-signing.patch}
   '';
 
   configuration = pkgs.writeText "configuration.yaml" ''
@@ -157,7 +157,7 @@ in
 
   virtualisation.oci-containers.containers = {
     homeassistant = {
-      image = "ghcr.io/home-assistant/home-assistant@sha256:493a07e8f6530fc640223f4a0a5248f20a61ca2f718bb1d31efbf08a2c5ea28f";
+      image = "ghcr.io/home-assistant/home-assistant@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d";
       environment.TZ = "Asia/Kolkata";
       environmentFiles = [ config.sops.templates."homeassistant.env".path ];
       volumes = [
