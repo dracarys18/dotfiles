@@ -156,13 +156,6 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Network
-            icon: mdi:router-network
-          - type: tile
-            entity: sensor.public_ip
-            name: Public address
-            icon: mdi:ip-network-outline
-          - type: heading
             heading: Devices
             icon: mdi:devices
           - type: glance

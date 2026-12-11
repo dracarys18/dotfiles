@@ -131,7 +131,6 @@ filters:
     id: 16
 whitelist_filters: []
 user_rules:
-  - '@@||api.ipify.org^'
   - '@@||1337x.to^'
   - '@@||nyaa.si^'
   - '@@||kickass.torrentbay.st^'
