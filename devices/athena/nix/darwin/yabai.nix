@@ -24,6 +24,10 @@ in
     extraConfig = ''
       sudo ${config.services.yabai.package}/bin/yabai --load-sa
       yabai -m signal --add event=dock_did_restart action="sudo ${config.services.yabai.package}/bin/yabai --load-sa"
+      yabai -m signal --add event=display_added action="sudo ${config.services.yabai.package}/bin/yabai --load-sa"
+      yabai -m signal --add event=display_removed action="sudo ${config.services.yabai.package}/bin/yabai --load-sa"
+      yabai -m signal --add event=display_moved action="sudo ${config.services.yabai.package}/bin/yabai --load-sa"
+      yabai -m signal --add event=display_resized action="sudo ${config.services.yabai.package}/bin/yabai --load-sa"
 
       normal_spaces() { yabai -m query --spaces | jq '[.[] | select(."is-native-fullscreen" | not)]'; }
       space_count=$(normal_spaces | jq length)
