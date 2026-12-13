@@ -30,11 +30,13 @@
       <RoleName>jellyfin_users</RoleName>
       <IsAdmin>false</IsAdmin>
       <EnableAllLibraries>true</EnableAllLibraries>
+      <EnableSubtitleManagement>true</EnableSubtitleManagement>
     </RoleMapping>
     <RoleMapping>
       <RoleName>admins</RoleName>
       <IsAdmin>true</IsAdmin>
       <EnableAllLibraries>true</EnableAllLibraries>
+      <EnableSubtitleManagement>true</EnableSubtitleManagement>
     </RoleMapping>
   </RoleMappings>
   <AutoCreateUsers>true</AutoCreateUsers>
