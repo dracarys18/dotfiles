@@ -89,7 +89,7 @@ let
             target:
               entity_id: light.wiz_rgbw_tunable_74ba34
             data:
-              brightness_pct: 50
+              brightness_pct: 100
               effect: Warm white
           - action: light.turn_on
             target:
