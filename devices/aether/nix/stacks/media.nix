@@ -21,6 +21,12 @@ let
     hash = "sha256-EZ16RNEIzDgUCSH1GnDzYiWLUeHLhQyrhJygLXZjvTM=";
     stripRoot = false;
   };
+
+  bazarrPlugin = pkgs.fetchzip {
+    url = "https://github.com/enoch85/bazarr-jellyfin/releases/download/v2.0.5/Jellyfin.Plugin.Bazarr.zip";
+    hash = "sha256-H6Fpl0Q71SEq6VHS7HZBGobk57GG+47qIMYuXAsWvfQ=";
+    stripRoot = false;
+  };
 in
 {
   services.caddy.virtualHosts."media.${config.homelab.domain}".extraConfig = ''
@@ -48,6 +54,13 @@ in
     "d ${d} 0755 root root -"
     "d ${d}/config 0755 root root -"
     "d ${d}/config/jellyfin 0755 root root -"
+    "d ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 -"
+    "d ${d}/config/jellyfin/data/plugins 0755 1000 1000 -"
+    "d ${d}/config/jellyfin/data/plugins/configurations 0755 1000 1000 -"
+    "R ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr"
+    "C+ ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 - ${bazarrPlugin}"
+    "C+ ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml 0644 1000 1000 - ${config.sops.templates."jellyfin-bazarr.xml".path}"
+    "z ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml 0644 1000 1000 -"
     "d ${d}/config/radarr 0755 root root -"
     "d ${d}/config/sonarr 0755 root root -"
     "d ${d}/config/prowlarr 0755 root root -"
@@ -80,6 +93,30 @@ in
     restartUnits = [ "podman-jellyfin.service" ];
   };
 
+  sops.secrets."bazarr/apikey" = {
+    sopsFile = ../secrets/bazarr.yaml;
+    key = "apikey";
+    mode = "0400";
+    restartUnits = [ "podman-jellyfin.service" ];
+  };
+
+  sops.templates."jellyfin-bazarr.xml" = {
+    restartUnits = [ "podman-jellyfin.service" ];
+    owner = "karthihegde";
+    group = "users";
+    mode = "0400";
+    content = ''
+      <?xml version="1.0" encoding="utf-8"?>
+      <PluginConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <BazarrUrl>http://bazarr:6767</BazarrUrl>
+        <BazarrApiKey>${config.sops.placeholder."bazarr/apikey"}</BazarrApiKey>
+        <EnableForMovies>true</EnableForMovies>
+        <EnableForEpisodes>true</EnableForEpisodes>
+        <SearchTimeoutSeconds>25</SearchTimeoutSeconds>
+      </PluginConfiguration>
+    '';
+  };
+
 
   virtualisation.oci-containers.containers = {
     jellyfin = {
@@ -90,6 +127,10 @@ in
         "${d}/data/media:/data/media"
         "${ssoOidc}:/config/data/plugins/Jellyfin.Plugin.OIDC:ro"
         "${./media/Jellyfin.Plugin.OIDC.xml}:/config/data/plugins/configurations/Jellyfin.Plugin.OIDC.xml:ro"
+        "${bazarrPlugin}/Jellyfin.Plugin.Bazarr.dll:/config/data/plugins/Jellyfin.Plugin.Bazarr/Jellyfin.Plugin.Bazarr.dll:ro"
+        "${bazarrPlugin}/Jellyfin.Plugin.Bazarr.pdb:/config/data/plugins/Jellyfin.Plugin.Bazarr/Jellyfin.Plugin.Bazarr.pdb:ro"
+        "${bazarrPlugin}/Jellyfin.Plugin.Bazarr.xml:/config/data/plugins/Jellyfin.Plugin.Bazarr/Jellyfin.Plugin.Bazarr.xml:ro"
+        "${bazarrPlugin}/Jellyfin.Plugin.Bazarr.deps.json:/config/data/plugins/Jellyfin.Plugin.Bazarr/Jellyfin.Plugin.Bazarr.deps.json:ro"
         "${config.sops.secrets."jellyfin/client_secret".path}:/run/secrets/jellyfin/client_secret:ro"
       ];
       ports = [ "127.0.0.1:8096:8096" ];
@@ -123,7 +164,7 @@ in
     };
 
     bazarr = {
-      image = "lscr.io/linuxserver/bazarr@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6";
+      image = "lscr.io/linuxserver/bazarr@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada";
       environment = linuxserverEnv;
       dependsOn = [
         "radarr"
@@ -202,6 +243,12 @@ in
       ports = [ "127.0.0.1:5055:5055" ];
     };
   };
+
+  systemd.services.podman-jellyfin.preStart = ''
+    ${pkgs.coreutils}/bin/install -m 0644 -o 1000 -g 1000 \
+      ${config.sops.templates."jellyfin-bazarr.xml".path} \
+      ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml
+  '';
 
   systemd.services.podman-flaresolverr.serviceConfig.MemoryHigh = "4G";
 }
