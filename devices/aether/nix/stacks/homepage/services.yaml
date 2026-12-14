@@ -79,6 +79,11 @@
         description: Meta search
         icon: searxng.png
         siteMonitor: https://search.karthihegde.dev/
+    - Open WebUI:
+        href: https://chat.karthihegde.dev/
+        description: AI chat; OpenRouter models with web search
+        icon: open-webui.png
+        siteMonitor: https://chat.karthihegde.dev/health
     - BentoPDF:
         href: https://pdf.karthihegde.dev/
         description: PDF toolkit, runs entirely in the browser
