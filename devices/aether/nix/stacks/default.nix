@@ -17,5 +17,6 @@
     ./ollama.nix
     ./bentopdf.nix
     ./tangled.nix
+    ./openwebui.nix
   ];
 }

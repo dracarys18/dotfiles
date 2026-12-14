@@ -87,6 +87,23 @@ identity_providers:
           - 'code'
         grant_types:
           - 'authorization_code'
+      - client_id: 'openwebui'
+        client_name: 'Open WebUI'
+        client_secret: '@OPENWEBUI_CLIENT_SECRET@'
+        public: false
+        authorization_policy: 'openwebui'
+        token_endpoint_auth_method: 'client_secret_post'
+        require_pkce: false
+        redirect_uris:
+          - 'https://chat.karthihegde.dev/oauth/oidc/callback'
+        scopes:
+          - 'openid'
+          - 'profile'
+          - 'email'
+        response_types:
+          - 'code'
+        grant_types:
+          - 'authorization_code'
       - client_id: 'jellyfin'
         client_name: 'Jellyfin'
         client_secret: '@JELLYFIN_CLIENT_SECRET@'
