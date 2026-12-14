@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./dns.nix
     ./firewall.nix
     ./hardware.nix
     ./tailscale.nix

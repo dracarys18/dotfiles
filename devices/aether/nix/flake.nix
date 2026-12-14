@@ -19,6 +19,10 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-dns = {
+      url = "github:Janik-Haag/nixos-dns";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sparkyfitness = {
       url = "github:dracarys18/SparkyFitness";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,6 +46,7 @@
           ./configuration.nix
           sops-nix.nixosModules.sops
           inputs.home-manager.nixosModules.home-manager
+          inputs.nixos-dns.nixosModules.dns
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
