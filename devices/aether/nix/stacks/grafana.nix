@@ -233,6 +233,12 @@ in
       };
       auth.disable_login_form = true;
       auth.oauth_auto_login = true;
+      "auth.anonymous" = {
+        enabled = true;
+        org_name = "Main Org.";
+        org_role = "Viewer";
+        hide_version = true;
+      };
       "auth.generic_oauth" = {
         enabled = true;
         name = "Authelia";
@@ -304,7 +310,6 @@ in
     }
 
     handle {
-      import auth
       reverse_proxy 127.0.0.1:3030
     }
   '';
