@@ -83,7 +83,6 @@ in
       "${pkgs.writeText "custom.css" customCss}:/app/config/custom.css:ro"
       "${./homepage-cartero.png}:/app/public/images/cartero.png:ro"
       "${d}/logs:/app/config/logs"
-      "/run/podman/podman.sock:/var/run/docker.sock:ro"
     ];
     ports = [ "127.0.0.1:3669:3000" ];
   };

@@ -48,15 +48,6 @@ let
       };
     }
     {
-      name = "cadvisor.json";
-      path = patchDashboard {
-        id = "14282";
-        rev = "1";
-        hash = "sha256-dqhaC4r4rXHCJpASt5y3EZXW00g5fhkQM+MgNcgX1c0=";
-        name = "cadvisor";
-      };
-    }
-    {
       name = "blackbox-exporter.json";
       path = patchDashboard {
         id = "7587";
@@ -153,6 +144,14 @@ in
     restartUnits = [ "grafana.service" ];
   };
 
+  sops.secrets."grafana-db-password" = {
+    sopsFile = ../secrets/postgres-apps.yaml;
+    key = "grafana_password";
+    owner = "grafana";
+    mode = "0400";
+    restartUnits = [ "grafana.service" ];
+  };
+
   services.prometheus = {
     enable = true;
     listenAddress = "127.0.0.1";
@@ -171,17 +170,16 @@ in
           job_name = "node";
           static_configs = [ { targets = [ "127.0.0.1:9100" ]; } ];
         }
-        {
-          job_name = "cadvisor";
-          static_configs = [ { targets = [ "127.0.0.1:8081" ]; } ];
-        }
         (probe "http_2xx" probes.http_2xx)
         (probe "adguard" probes.adguard)
         (probe "seerr" probes.seerr)
         (probe "homeassistant" probes.homeassistant)
         (probe "arr" probes.arr)
         (probe "unauthorized" probes.unauthorized)
-        (probe "tcp_connect" [ "127.0.0.1:5432" ])
+        (probe "tcp_connect" [
+          "127.0.0.1:5432"
+          "127.0.0.1:6379"
+        ])
         (probe "dns_udp" [ "100.113.199.45" ])
       ];
   };
@@ -202,17 +200,6 @@ in
     configFile = ./grafana/blackbox.yml;
   };
 
-  services.cadvisor = {
-    enable = true;
-    listenAddress = "127.0.0.1";
-    port = 8081;
-    extraOptions = [
-      "--docker=unix:///run/podman/podman.sock"
-      "--housekeeping_interval=30s"
-      "--disable_metrics=advtcp,cpu_topology,sched,percpu,tcp,udp,hugetlb,referenced_memory,resctrl,memory_numa"
-    ];
-  };
-
   services.grafana = {
     enable = true;
 
@@ -222,6 +209,14 @@ in
         http_port = 3030;
         domain = "metrics.${domain}";
         root_url = "https://metrics.${domain}/";
+      };
+      database = {
+        type = "postgres";
+        host = "127.0.0.1:5432";
+        name = "grafana";
+        user = "grafana";
+        password = "$__file{${config.sops.secrets."grafana-db-password".path}}";
+        ssl_mode = "disable";
       };
       analytics.reporting_enabled = false;
       dashboards.default_home_dashboard_path = "${dashboards}/node-exporter-full.json";

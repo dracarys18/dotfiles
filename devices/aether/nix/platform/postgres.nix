@@ -60,6 +60,20 @@ let
       createrole = false;
       extensions = [ ];
     }
+    {
+      role = "openwebui";
+      database = "openwebui";
+      password = config.sops.placeholder."postgres-apps/openwebui_password";
+      createrole = false;
+      extensions = [ "vector" ];
+    }
+    {
+      role = "grafana";
+      database = "grafana";
+      password = config.sops.placeholder."postgres-apps/grafana_password";
+      createrole = false;
+      extensions = [ ];
+    }
   ];
 
   appSql = a: ''
@@ -136,6 +150,16 @@ in
     "postgres-apps/seerr_password" = {
       sopsFile = ../secrets/postgres-apps.yaml;
       key = "seerr_password";
+      mode = "0400";
+    };
+    "postgres-apps/openwebui_password" = {
+      sopsFile = ../secrets/postgres-apps.yaml;
+      key = "openwebui_password";
+      mode = "0400";
+    };
+    "postgres-apps/grafana_password" = {
+      sopsFile = ../secrets/postgres-apps.yaml;
+      key = "grafana_password";
       mode = "0400";
     };
   };

@@ -251,4 +251,11 @@ in
   '';
 
   systemd.services.podman-flaresolverr.serviceConfig.MemoryHigh = "4G";
+
+  # qbittorrent-vpn is reachable from the internet, so tailscaled logs peers
+  # timing out every few seconds; drop just those lines from the journal.
+  systemd.services.podman-tailscale.serviceConfig.LogFilterPatterns = [
+    "~open-conn-track"
+    "~\\[RATELIMIT\\]"
+  ];
 }

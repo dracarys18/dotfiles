@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   d = "/var/lib/stacks/obsidian";
@@ -23,5 +23,44 @@ in
       "${./obsidian-couchdb.ini}:/opt/couchdb/etc/local.d/10-obsidian.ini:ro"
     ];
     ports = [ "127.0.0.1:5984:5984" ];
+  };
+
+  # CouchDB 3 never creates _users on its own; without it chttpd_auth_cache
+  # retries every few seconds and floods the journal.
+  systemd.services.couchdb-init = {
+    wantedBy = [ "multi-user.target" ];
+    wants = [
+      "podman-couchdb-for-ols.service"
+      "sops-install-secrets.service"
+    ];
+    after = [
+      "podman-couchdb-for-ols.service"
+      "sops-install-secrets.service"
+    ];
+    path = [
+      pkgs.curl
+      pkgs.coreutils
+      pkgs.gnugrep
+    ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      set -eu
+      umask 077
+      pw=$(grep '^COUCHDB_PASSWORD=' ${config.sops.secrets."obsidian".path} | cut -d= -f2-)
+      dir=$(mktemp -d)
+      trap 'rm -rf "$dir"' EXIT
+      printf 'machine 127.0.0.1\nlogin obsidian_admin\npassword %s\n' "$pw" > "$dir/netrc"
+      until curl -sf --netrc-file "$dir/netrc" http://127.0.0.1:5984/ > /dev/null; do
+        sleep 2
+      done
+      code=$(curl -s --netrc-file "$dir/netrc" -o /dev/null -w '%{http_code}' -X PUT http://127.0.0.1:5984/_users)
+      case "$code" in
+        201|412) ;;
+        *) echo "creating the _users database failed: HTTP $code" >&2; exit 1 ;;
+      esac
+    '';
   };
 }

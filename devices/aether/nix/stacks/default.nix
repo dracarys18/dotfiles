@@ -2,6 +2,7 @@
   imports = [
     ./adguardhome.nix
     ./authelia.nix
+    ./bentopdf.nix
     ./caddy.nix
     ./cartero.nix
     ./domain.nix
@@ -9,14 +10,12 @@
     ./homeassistant.nix
     ./homepage.nix
     ./media.nix
-    ./postgres.nix
     ./obsidian.nix
+    ./ollama.nix
+    ./openwebui.nix
     ./searchxng.nix
     ./shiori.nix
     ./sparkyfitness.nix
-    ./ollama.nix
-    ./bentopdf.nix
     ./tangled.nix
-    ./openwebui.nix
   ];
 }

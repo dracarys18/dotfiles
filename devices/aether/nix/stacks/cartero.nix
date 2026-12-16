@@ -11,7 +11,6 @@ in
 
   systemd.tmpfiles.rules = [
     "d ${d} 0755 root root -"
-    "d ${d}/redis 0755 root root -"
     "d ${d}/data 0755 root root -"
   ];
 
@@ -89,23 +88,19 @@ in
         "@DISCORD_BOT_TOKEN@"
         "@BLUESKY_PASSWORD@"
         "@TELEGRAM_BOT_TOKEN@"
+        "@REDIS_PASSWORD@"
       ]
       [
         config.sops.placeholder."cartero-config/jev_api_key"
         config.sops.placeholder."cartero-config/discord_bot_token"
         config.sops.placeholder."cartero-config/bluesky_password"
         config.sops.placeholder."cartero-config/telegram_bot_token"
+        config.sops.placeholder."redis-apps/cartero_password"
       ]
       (builtins.readFile (cfg + "/config.toml"));
   };
 
   virtualisation.oci-containers.containers = {
-    cartero-redis = {
-      image = "redis/redis-stack@sha256:5d5154123426693540ea6c1d9e638eae2bf2024879c839db6fcfdd7717e817c7";
-      volumes = [ "${d}/redis:/data" ];
-      ports = [ "127.0.0.1:6379:6379" ];
-    };
-
     cartero = {
       image = "ghcr.io/dracarys18/cartero@sha256:3af2cd3b7d898e23aa3845b80bc4b8e3469b2856c261fb95c21bfd8cbd892cc0";
       environment = {
@@ -129,7 +124,7 @@ in
       ];
       dependsOn = [
         "postgres"
-        "cartero-redis"
+        "redis"
         "flaresolverr"
       ];
       extraOptions = [

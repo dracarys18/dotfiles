@@ -30,6 +30,9 @@ in
     restartUnits = [ "podman-open-webui.service" ];
     mode = "0400";
     content = ''
+      DATABASE_URL=postgresql://openwebui:${config.sops.placeholder."postgres-apps/openwebui_password"}@postgres:5432/openwebui
+      VECTOR_DB=pgvector
+      PGVECTOR_DB_URL=postgresql://openwebui:${config.sops.placeholder."postgres-apps/openwebui_password"}@postgres:5432/openwebui
       OPENAI_API_BASE_URL=https://openrouter.ai/api/v1
       OPENAI_API_KEY=${config.sops.placeholder."openwebui/openrouter_api_key"}
       ENABLE_OPENAI_API=true
@@ -59,6 +62,7 @@ in
 
   virtualisation.oci-containers.containers.open-webui = {
     image = "ghcr.io/open-webui/open-webui@sha256:e395a16445712837b23b3ac3a23b9c02040a06b0db9fb6a5b95e68893ee5ee6c";
+    dependsOn = [ "postgres" ];
     environment = {
       TZ = "Asia/Kolkata";
       DEFAULT_MODEL_METADATA = ''{"defaultFeatureIds":["web_search"]}'';

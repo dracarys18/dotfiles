@@ -10,8 +10,9 @@
     ./dns.nix
     ./firewall.nix
     ./hardware.nix
-    ./tailscale.nix
+    ./platform
     ./stacks
+    ./tailscale.nix
   ];
 
   virtualisation.podman = {
@@ -152,7 +153,7 @@
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
     systemd-boot.memtest86.enable = true;
-    systemd-boot.configurationLimit = 2;
+    systemd-boot.configurationLimit = 5;
   };
 
   users.users.karthihegde = {
@@ -202,6 +203,7 @@
     "net.ipv6.conf.default.accept_redirects" = 0;
     "net.ipv6.conf.all.accept_source_route" = 0;
     "net.ipv6.conf.default.accept_source_route" = 0;
+    "vm.overcommit_memory" = 1;
   };
 
   security.lockKernelModules = true;
@@ -224,6 +226,13 @@
     ];
     trusted-users = [ "root" ];
   };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+  nix.optimise.automatic = true;
 
   networking.firewall.enable = true;
 

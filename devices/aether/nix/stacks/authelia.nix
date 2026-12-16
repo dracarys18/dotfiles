@@ -175,6 +175,7 @@ in
         "@OIDC_ISSUER_PRIVATE_KEY@"
         "@LLDAP_PASSWORD@"
         "@STORAGE_PASSWORD@"
+        "@REDIS_PASSWORD@"
         "@ACCESS_CONTROL@"
         "@OIDC_POLICIES@"
       ]
@@ -192,6 +193,7 @@ in
         config.sops.placeholder."authelia/oidc_issuer_private_key"
         config.sops.placeholder."lldap/admin_password"
         config.sops.placeholder."postgres-apps/authelia_password"
+        config.sops.placeholder."redis-apps/authelia_password"
         accessControl
         oidcPolicies
       ]
@@ -200,6 +202,10 @@ in
 
   virtualisation.oci-containers.containers.authelia = {
     image = "ghcr.io/authelia/authelia@sha256:a9931f4443882fcc43bc368bffd40b51ff1867045d46c8dc2e87fb2b03a32178";
+    dependsOn = [
+      "postgres"
+      "redis"
+    ];
     extraOptions = [
       "--network=host"
     ];

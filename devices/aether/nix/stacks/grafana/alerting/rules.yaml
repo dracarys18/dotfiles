@@ -255,14 +255,14 @@ groups:
                   reducer:
                     type: last
 
-      - uid: container-gone
-        title: Container disappeared
+      - uid: unit-failed
+        title: Container unit failed
         condition: C
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: 'cadvisor has not seen this container for 5 minutes'
+          summary: 'A podman container unit has been in the failed state for 5 minutes'
         noDataState: OK
         execErrState: Error
         data:
@@ -274,7 +274,57 @@ groups:
             model:
               editorMode: code
               expr: >-
-                time() - container_last_seen{name!="", name!~"podman-.*"} > 300
+                node_systemd_unit_state{name=~"podman-.+\\.service",state="failed"} == 1
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              expression: A
+              reducer: last
+              refId: B
+              type: reduce
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator:
+                    params:
+                      - 0
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    type: last
+
+      - uid: cert-expiry
+        title: Certificate expires soon
+        condition: C
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'A probed TLS certificate expires in less than 14 days'
+        noDataState: OK
+        execErrState: Error
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: >-
+                probe_ssl_earliest_cert_expiry - time() < 14 * 86400
               instant: true
               intervalMs: 1000
               maxDataPoints: 43200
