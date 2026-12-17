@@ -63,7 +63,6 @@
         href: https://dns.karthihegde.dev/
         description: DNS filtering; resolves over DoT to Cloudflare
         icon: adguard-home.png
-        siteMonitor: https://dns.karthihegde.dev/
     - Authelia:
         href: https://auth.karthihegde.dev/
         description: Single sign-on in front of the rest
@@ -73,7 +72,6 @@
         href: https://admin.karthihegde.dev/
         description: LDAP directory behind Authelia; users and groups
         icon: lldap.png
-        siteMonitor: https://admin.karthihegde.dev/
     - SearXNG:
         href: https://search.karthihegde.dev/
         description: Meta search
@@ -88,7 +86,7 @@
         href: https://pdf.karthihegde.dev/
         description: PDF toolkit, runs entirely in the browser
         icon: bentopdf.png
-        siteMonitor: https://pdf.karthihegde.dev/
+        siteMonitor: http://bentopdf:8080/
 
     - Grafana:
         href: https://metrics.karthihegde.dev/
@@ -118,7 +116,7 @@
         href: https://radarr.karthihegde.dev/
         description: Films
         icon: radarr.png
-        siteMonitor: https://radarr.karthihegde.dev/
+        siteMonitor: http://radarr:7878/ping
         widget:
           type: radarr
           url: http://radarr:7878
@@ -127,7 +125,7 @@
         href: https://sonarr.karthihegde.dev/
         description: TV
         icon: sonarr.png
-        siteMonitor: https://sonarr.karthihegde.dev/
+        siteMonitor: http://sonarr:8989/ping
         widget:
           type: sonarr
           url: http://sonarr:8989
@@ -136,7 +134,7 @@
         href: https://prowlarr.karthihegde.dev/
         description: Indexer manager for the *arr apps
         icon: prowlarr.png
-        siteMonitor: https://prowlarr.karthihegde.dev/
+        siteMonitor: http://prowlarr:9696/ping
         widget:
           type: prowlarr
           url: http://prowlarr:9696
@@ -159,12 +157,12 @@
         href: https://requests.karthihegde.dev/
         description: Media requests
         icon: seerr.png
-        siteMonitor: https://requests.karthihegde.dev/
+        siteMonitor: http://seerr:5055/api/v1/status
     - qBittorrent:
         href: https://torrent.karthihegde.dev/
         description: Torrents, routed through Mullvad
         icon: qbittorrent.png
-        siteMonitor: https://torrent.karthihegde.dev/
+        siteMonitor: http://tailscale:8080/
 
 - Automation:
     - Home Assistant:
@@ -183,4 +181,4 @@
         href: https://keep.karthihegde.dev/
         description: Bookmarks
         icon: shiori.png
-        siteMonitor: https://keep.karthihegde.dev/
+        siteMonitor: http://shiori:8080/api/health

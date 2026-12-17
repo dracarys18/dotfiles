@@ -24,12 +24,6 @@ let
     openwebui = "chat_users";
   };
 
-  lanV4 =
-    let
-      a = lib.head config.networking.interfaces.lan0.ipv4.addresses;
-    in
-    "${a.address}/32";
-
   accessControl =
     "access_control:\n"
     + "  default_policy: deny\n"
@@ -37,8 +31,6 @@ let
     + "    - domain: '*.${config.homelab.domain}'\n"
     + "      networks:\n"
     + "        - 127.0.0.1/32\n"
-    + "        - 10.88.0.0/16\n"
-    + "        - ${lanV4}\n"
     + "        - 100.113.199.45/32\n"
     + "        - fd7a:115c:a1e0::f52d:c72e/128\n"
     + "      policy: bypass\n"

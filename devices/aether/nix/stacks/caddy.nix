@@ -102,4 +102,15 @@ in
     ""
     "${config.services.caddy.package}/bin/caddy reload --config ${config.services.caddy.configFile} --adapter caddyfile --address unix//run/caddy/admin.sock --force"
   ];
+
+  services.logrotate.settings.caddy = {
+    files = "/var/log/caddy/*.log";
+    frequency = "daily";
+    rotate = 14;
+    compress = true;
+    delaycompress = true;
+    missingok = true;
+    notifempty = true;
+    copytruncate = true;
+  };
 }
