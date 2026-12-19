@@ -105,14 +105,17 @@ in
       rctrl + shift - g : open -a "/Applications/Ghostty.app"
       alt + shift - g   : open -a "/Applications/Ghostty.app"
 
+      rctrl + shift - y : open -na /Applications/Ghostty.app --args -e /etc/profiles/per-user/karthihegde/bin/yazi
+      alt + shift - y   : open -na /Applications/Ghostty.app --args -e /etc/profiles/per-user/karthihegde/bin/yazi
+
       rctrl + shift - z : open -a "$HOME/Applications/Home Manager Apps/LibreWolf.app"
       alt + shift - z   : open -a "$HOME/Applications/Home Manager Apps/LibreWolf.app"
 
       rctrl + shift - s : open -a "/Applications/Signal.app"
       alt + shift - s   : open -a "/Applications/Signal.app"
 
-      rctrl + shift - d : open -a "/Applications/Vesktop.app"
-      alt + shift - d   : open -a "/Applications/Vesktop.app"
+      rctrl + shift - d : open -a "$HOME/Applications/Home Manager Apps/Vesktop.app"
+      alt + shift - d   : open -a "$HOME/Applications/Home Manager Apps/Vesktop.app"
 
       rctrl + shift - t : open -a "/Applications/Telegram.app"
       alt + shift - t   : open -a "/Applications/Telegram.app"

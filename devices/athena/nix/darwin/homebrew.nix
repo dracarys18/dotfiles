@@ -14,7 +14,6 @@
       "signal"
       "sony-ps-remote-play"
       "telegram"
-      "vesktop"
       "obs"
       "maccy"
       "vicinae"

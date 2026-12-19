@@ -7,6 +7,9 @@
     ./packages.nix
     ./catppuccin.nix
     ./vesktop.nix
+    ./yazi.nix
+    ./mpv.nix
+    ./default-apps.nix
     ./files.nix
     ./librewolf.nix
     ./llama-cpp.nix

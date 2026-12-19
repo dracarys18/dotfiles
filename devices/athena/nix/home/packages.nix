@@ -66,7 +66,7 @@ in
     cloudflared
     mupdf
     ffmpeg
-    mpv
+    yt-dlp
     xcodes
 
     gopls

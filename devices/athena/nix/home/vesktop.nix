@@ -1,9 +1,11 @@
-{ ... }:
+{ pkgs, ... }:
 
 let
   theme = import ./themes.nix;
 in
 {
+  home.packages = [ pkgs.vesktop ];
+
   home.file."Library/Application Support/vesktop/settings/quickCss.css".text = ''
     :root,
     .theme-dark,

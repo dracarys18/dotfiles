@@ -33,7 +33,7 @@ in
       expose-animation-duration = 0.1;
       persistent-apps = [
         "/Applications/Ghostty.app"
-        "/Applications/Vesktop.app"
+        "/Users/${user}/Applications/Home Manager Apps/Vesktop.app"
         "/Applications/Signal.app"
         "/Users/${user}/Applications/Home Manager Apps/LibreWolf.app"
         "/Applications/Telegram.app"

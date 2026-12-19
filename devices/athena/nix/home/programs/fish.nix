@@ -5,6 +5,7 @@
     tf = "terraform";
     pdf = "mupdf-gl -I";
     sshat = "ssh aether";
+    file = "y";
     yabai-restart = ''launchctl kickstart -k gui/(id -u)/org.nixos.yabai'';
     skhd-restart = ''launchctl kickstart -k gui/(id -u)/org.nixos.skhd'';
   };
