@@ -53,7 +53,7 @@ in
   systemd.tmpfiles.rules = [
     "d ${d} 0755 root root -"
     "d ${d}/config 0755 root root -"
-    "d ${d}/config/jellyfin 0755 root root -"
+    "d ${d}/config/jellyfin 0755 1000 1000 -"
     "d ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 -"
     "d ${d}/config/jellyfin/data/plugins 0755 1000 1000 -"
     "d ${d}/config/jellyfin/data/plugins/configurations 0755 1000 1000 -"
@@ -61,12 +61,20 @@ in
     "C+ ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 - ${bazarrPlugin}"
     "C+ ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml 0644 1000 1000 - ${config.sops.templates."jellyfin-bazarr.xml".path}"
     "z ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml 0644 1000 1000 -"
-    "d ${d}/config/radarr 0755 root root -"
-    "d ${d}/config/sonarr 0755 root root -"
-    "d ${d}/config/prowlarr 0755 root root -"
-    "d ${d}/config/bazarr 0755 root root -"
-    "d ${d}/config/qbittorrent 0755 root root -"
+    "d ${d}/config/radarr 0755 1000 1000 -"
+    "d ${d}/config/sonarr 0755 1000 1000 -"
+    "d ${d}/config/prowlarr 0755 1000 1000 -"
+    "d ${d}/config/bazarr 0755 1000 1000 -"
+    "d ${d}/config/qbittorrent 0755 1000 1000 -"
+    "z ${d}/config/jellyfin 0755 1000 1000 -"
+    "z ${d}/config/radarr 0755 1000 1000 -"
+    "z ${d}/config/sonarr 0755 1000 1000 -"
+    "z ${d}/config/prowlarr 0755 1000 1000 -"
+    "z ${d}/config/bazarr 0755 1000 1000 -"
+    "z ${d}/config/qbittorrent 0755 1000 1000 -"
     "d ${d}/config/seerr 0775 1000 1000 -"
+    "d ${d}/config/maintainerr 0775 1000 1000 -"
+    "d ${d}/config/prefetcharr 0775 1000 1000 -"
     "d ${d}/config/tailscale 0755 root root -"
     "d ${d}/data 0755 root root -"
     "d ${d}/data/media 0755 root root -"
@@ -114,6 +122,43 @@ in
         <EnableForEpisodes>true</EnableForEpisodes>
         <SearchTimeoutSeconds>25</SearchTimeoutSeconds>
       </PluginConfiguration>
+    '';
+  };
+
+  sops.secrets."prefetcharr/jellyfin_api_key" = {
+    sopsFile = ../secrets/prefetcharr.yaml;
+    key = "jellyfin_api_key";
+    mode = "0400";
+  };
+
+  sops.secrets."prefetcharr/sonarr_api_key" = {
+    sopsFile = ../secrets/prefetcharr.yaml;
+    key = "sonarr_api_key";
+    mode = "0400";
+  };
+
+  sops.templates."prefetcharr.toml" = {
+    restartUnits = [ "podman-prefetcharr.service" ];
+    owner = "karthihegde";
+    mode = "0400";
+    content = ''
+      interval = 120
+      log_dir = "/log"
+      log_level = "Info"
+      prefetch_num = 2
+      request_seasons = false
+      append_to_queue = false
+      connection_retries = 6
+
+      [media_server]
+      type = "Jellyfin"
+      url = "http://jellyfin:8096"
+      api_key = "${config.sops.placeholder."prefetcharr/jellyfin_api_key"}"
+      users = [ "karthihegde" ]
+
+      [sonarr]
+      url = "http://sonarr:8989"
+      api_key = "${config.sops.placeholder."prefetcharr/sonarr_api_key"}"
     '';
   };
 
@@ -241,6 +286,35 @@ in
       environmentFiles = [ config.sops.templates."seerr-db.env".path ];
       volumes = [ "${d}/config/seerr:/app/config" ];
       ports = [ "127.0.0.1:5055:5055" ];
+    };
+
+    prefetcharr = {
+      image = "docker.io/phueber/prefetcharr@sha256:97eeea177f7e6b2a1a85514cae68d38736bbae21a40bc62696699001d7ed84f7";
+      environment = { TZ = "Asia/Kolkata"; };
+      volumes = [
+        "${config.sops.templates."prefetcharr.toml".path}:/config:ro"
+        "${d}/config/prefetcharr:/log"
+      ];
+      extraOptions = [ "--user=1000:1000" ];
+      dependsOn = [
+        "sonarr"
+        "jellyfin"
+      ];
+    };
+
+    maintainerr = {
+      image = "ghcr.io/maintainerr/maintainerr@sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f";
+      environment = {
+        TZ = "Asia/Kolkata";
+        TELEMETRY = "off";
+      };
+      volumes = [ "${d}/config/maintainerr:/opt/data" ];
+      ports = [ "127.0.0.1:6246:6246" ];
+      extraOptions = [ "--user=1000:1000" ];
+      dependsOn = [
+        "sonarr"
+        "jellyfin"
+      ];
     };
   };
 
