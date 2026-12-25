@@ -129,7 +129,111 @@ filters:
     url: https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/domains.wildcards
     name: 1Hosts Lite
     id: 16
-whitelist_filters: []
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt
+    name: HaGeZi Multi PRO
+    id: 17
+  - enabled: true
+    url: https://big.oisd.nl
+    name: OISD Big
+    id: 18
+  - enabled: true
+    url: https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+    name: AdGuard DNS filter
+    id: 19
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt
+    name: HaGeZi Fake
+    id: 20
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt
+    name: HaGeZi Pop-Up Ads
+    id: 21
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt
+    name: HaGeZi Native Apple
+    id: 22
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.winoffice.txt
+    name: HaGeZi Native Windows/Office
+    id: 23
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt
+    name: HaGeZi Native Amazon
+    id: 24
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt
+    name: HaGeZi Native Samsung
+    id: 25
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt
+    name: HaGeZi Native LG webOS
+    id: 26
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt
+    name: HaGeZi Native Roku
+    id: 27
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.huawei.txt
+    name: HaGeZi Native Huawei
+    id: 28
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt
+    name: HaGeZi Native Vivo
+    id: 29
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.oppo-realme.txt
+    name: HaGeZi Native OPPO/Realme
+    id: 30
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt
+    name: HaGeZi Native Xiaomi
+    id: 31
+  - enabled: true
+    url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt
+    name: HaGeZi Native TikTok
+    id: 32
+  - enabled: true
+    url: https://v.firebog.net/hosts/Easyprivacy.txt
+    name: EasyPrivacy
+    id: 33
+  - enabled: true
+    url: https://hostfiles.frogeye.fr/firstparty-trackers-hosts.txt
+    name: Frogeye First-Party Trackers
+    id: 34
+  - enabled: true
+    url: https://gitlab.com/quidsup/notrack-blocklists/raw/master/trackers.hosts
+    name: NoTrack Tracker Blocklist
+    id: 35
+  - enabled: true
+    url: https://blocklistproject.github.io/Lists/tracking.txt
+    name: Block List Project Tracking
+    id: 36
+  - enabled: true
+    url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt
+    name: Perflyst SmartTV
+    id: 37
+  - enabled: true
+    url: https://raw.githubusercontent.com/dgomesbr/fightback-consumer-tv/main/blocklists/adguard/fightback-tv-core.txt
+    name: Fightback TV Core
+    id: 38
+  - enabled: true
+    url: https://raw.githubusercontent.com/dgomesbr/fightback-consumer-tv/main/blocklists/adguard/fightback-tv-google.txt
+    name: Fightback Google TV
+    id: 39
+  - enabled: true
+    url: https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking
+    name: ShadowWhisperer Tracking
+    id: 41
+  - enabled: true
+    url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt
+    name: Perflyst Android Tracking
+    id: 42
+whitelist_filters:
+  - enabled: true
+    url: https://raw.githubusercontent.com/dgomesbr/fightback-consumer-tv/main/blocklists/allowlist/fightback-tv-do-not-block.txt
+    name: Fightback TV Do Not Block
+    id: 40
 user_rules:
   - '@@||1337x.to^'
   - '@@||nyaa.si^'
