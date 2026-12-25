@@ -21,6 +21,7 @@
       make
       markdown
       markdown_inline
+      nix
       ocaml
       python
       rust

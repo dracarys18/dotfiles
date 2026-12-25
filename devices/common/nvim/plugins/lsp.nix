@@ -48,6 +48,7 @@
         ts_ls.enable = true;
         terraformls.enable = true;
         ocamllsp.enable = true;
+        nixd.enable = true;
       };
     };
 
@@ -60,6 +61,7 @@
       typescript-language-server
       terraform-ls
       python3Packages.python-lsp-server
+      nixd
     ];
   };
 }
