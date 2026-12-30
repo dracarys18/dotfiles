@@ -27,6 +27,33 @@ let
     hash = "sha256-H6Fpl0Q71SEq6VHS7HZBGobk57GG+47qIMYuXAsWvfQ=";
     stripRoot = false;
   };
+
+  arrProfiles = {
+    sonarr = {
+      port = 8989;
+      config = "${d}/config/sonarr/config.xml";
+      profiles = {
+        "HD-1080p" = {
+          allowed = [ "HDTV-1080p" "WEB 1080p" "Bluray-1080p" ];
+          cutoff = "WEB 1080p";
+        };
+        "Ultra-HD" = {
+          allowed = [ "HDTV-2160p" "WEB 2160p" ];
+          cutoff = "HDTV-2160p";
+        };
+      };
+    };
+    radarr = {
+      port = 7878;
+      config = "${d}/config/radarr/config.xml";
+      profiles = {
+        "HD-1080p" = {
+          allowed = [ "HDTV-1080p" "WEB 1080p" "Bluray-1080p" ];
+          cutoff = "WEB 1080p";
+        };
+      };
+    };
+  };
 in
 {
   services.caddy.virtualHosts."media.${config.homelab.domain}".extraConfig = ''
@@ -325,6 +352,90 @@ in
   '';
 
   systemd.services.podman-flaresolverr.serviceConfig.MemoryHigh = "4G";
+
+  systemd.services.arr-quality-profiles = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "podman-sonarr.service" "podman-radarr.service" ];
+    wants = [ "podman-sonarr.service" "podman-radarr.service" ];
+    path = [ pkgs.curl pkgs.jq pkgs.gnugrep pkgs.coreutils ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      set -eu
+
+      wait_for_api() {
+        port=$1 key=$2
+        for _ in $(seq 1 60); do
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H "X-Api-Key: $key" "http://127.0.0.1:$port/api/v3/system/status")" = "200" ]; then
+            return 0
+          fi
+          sleep 2
+        done
+        echo "arr-quality-profiles: timed out waiting for port $port" >&2
+        return 1
+      }
+
+      apply_profile() {
+        port=$1 config=$2 profile=$3 allowed=$4 cutoff=$5
+        api_key=$(grep -o '<ApiKey>[^<]*' "$config" | head -n 1 | cut -c9-)
+        if [ -z "$api_key" ]; then
+          echo "arr-quality-profiles: no API key in $config" >&2
+          return 1
+        fi
+        wait_for_api "$port" "$api_key"
+        base="http://127.0.0.1:$port/api/v3/qualityprofile"
+        id=$(curl -sS --max-time 30 -H "X-Api-Key: $api_key" "$base" | jq -r --arg name "$profile" '.[] | select(.name == $name) | .id' | head -n 1)
+        if [ -z "$id" ]; then
+          echo "arr-quality-profiles: profile $profile not found on port $port" >&2
+          return 1
+        fi
+        case "$id" in
+          *[!0-9]*)
+            echo "arr-quality-profiles: invalid profile id $id on port $port" >&2
+            return 1
+            ;;
+        esac
+        current=$(curl -sS --max-time 30 -H "X-Api-Key: $api_key" "$base/$id")
+        updated=$(printf '%s' "$current" | jq --argjson allowed "$allowed" --arg cutoff "$cutoff" '
+          def qname: if .quality then .quality.name else .name end;
+          .items |= map(
+            if .quality then
+              .allowed = (.quality.name as $n | ($allowed | index($n)) != null)
+            else
+              (.name as $n | ($allowed | index($n)) != null) as $group_allowed
+              | .allowed = $group_allowed
+              | .items |= map(.allowed = $group_allowed)
+            end
+          )
+          | .cutoff = (
+              [.items[] | select(qname == $cutoff)] as $match
+              | if ($match | length) == 0 then .cutoff
+                elif $match[0].quality then $match[0].quality.id
+                else $match[0].id
+                end
+            )
+        ')
+        if [ "$(printf '%s' "$current" | jq -cS .)" = "$(printf '%s' "$updated" | jq -cS .)" ]; then
+          echo "arr-quality-profiles: port $port profile $profile already in sync"
+          return 0
+        fi
+        code=$(printf '%s' "$updated" | curl -sS --max-time 30 -o /dev/null -w '%{http_code}' -X PUT -H "X-Api-Key: $api_key" -H 'Content-Type: application/json' --data-binary @- "$base/$id")
+        if [ "$code" != "202" ]; then
+          echo "arr-quality-profiles: port $port profile $profile update failed ($code)" >&2
+          return 1
+        fi
+        echo "arr-quality-profiles: port $port profile $profile updated"
+      }
+
+      ${lib.concatStrings (lib.concatLists (lib.mapAttrsToList (app: cfg:
+        lib.mapAttrsToList (name: spec: ''
+          apply_profile ${toString cfg.port} ${lib.escapeShellArg cfg.config} ${lib.escapeShellArg name} '${builtins.toJSON spec.allowed}' ${lib.escapeShellArg spec.cutoff}
+        '') cfg.profiles
+      ) arrProfiles))}
+    '';
+  };
 
   # qbittorrent-vpn is reachable from the internet, so tailscaled logs peers
   # timing out every few seconds; drop just those lines from the journal.

@@ -93,5 +93,13 @@ in
     launchctl asuser "$uid" launchctl kickstart -k "gui/$uid/org.nixos.yabai" || true
   '';
 
-  home-manager.users.${user}.targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 0;
+  home-manager.users.${user}.targets.darwin.currentHostDefaults = {
+    "com.apple.screensaver".idleTime = 0;
+    NSGlobalDomain."com.apple.keyboard.modifiermapping.0-0-0" = [
+      {
+        HIDKeyboardModifierMappingSrc = 30064771129; # Caps Lock
+        HIDKeyboardModifierMappingDst = 30064771300; # Control
+      }
+    ];
+  };
 }

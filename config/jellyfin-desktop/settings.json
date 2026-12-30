@@ -1,12 +1,12 @@
 {
 	"serverUrl":	"https://media.karthihegde.dev",
-	"windowWidth":	2304,
-	"windowHeight":	2592,
-	"windowLogicalWidth":	1152,
-	"windowLogicalHeight":	1296,
+	"windowWidth":	5120,
+	"windowHeight":	2880,
+	"windowLogicalWidth":	2560,
+	"windowLogicalHeight":	1440,
 	"windowScale":	2,
-	"windowX":	2304,
+	"windowX":	0,
 	"windowY":	0,
-	"windowMaximized":	true,
+	"windowMaximized":	false,
 	"audioChannels":	"stereo"
 }

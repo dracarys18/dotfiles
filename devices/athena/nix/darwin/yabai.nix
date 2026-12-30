@@ -6,7 +6,24 @@
 }:
 
 let
-  yabai = inputs.yabai.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  stateDir = "/Users/${config.system.primaryUser}/.local/state";
+  yabai = inputs.yabai.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
+    postPatch = ''
+      substituteInPlace src/yabai.c \
+        --replace-fail "/tmp/yabai-sa_" "${stateDir}/yabai-sa_" \
+        --replace-fail "/tmp/yabai_" "${stateDir}/yabai_"
+      substituteInPlace src/osax/common.h \
+        --replace-fail "/tmp/yabai-sa_" "${stateDir}/yabai-sa_"
+      substituteInPlace src/misc/service.h \
+        --replace-fail "/tmp/yabai_" "${stateDir}/yabai_"
+    '';
+  });
+  skhd = inputs.skhd.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_: {
+    postPatch = ''
+      substituteInPlace src/skhd.c src/service.h \
+        --replace-fail "/tmp/skhd_" "${stateDir}/skhd_"
+    '';
+  });
 in
 {
   services.yabai = {
@@ -64,7 +81,7 @@ in
 
   services.skhd = {
     enable = true;
-    package = inputs.skhd.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = skhd;
     skhdConfig = ''
       rctrl + shift - q : skhd -k "cmd - q"
       alt + shift - q   : skhd -k "cmd - q"
