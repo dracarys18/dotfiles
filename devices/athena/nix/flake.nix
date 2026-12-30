@@ -36,7 +36,7 @@
       flake = false;
     };
     nvf = {
-      url = "github:NotAShelf/nvf";
+      url = "github:NotAShelf/nvf?ref=v26.12";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vellum = {
