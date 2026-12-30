@@ -30,6 +30,10 @@
         description = "Record and update the task list for the current piece of work. "
             .. "Send the complete list every time; it replaces the previous one. "
             .. "Use it for multi-step work so nothing is dropped, and mark items done as you finish them.",
+        guidance = "Use the task list for multi-step work: write the plan as items, mark one item `doing` at a "
+            .. "time, and mark items `done` as you finish them. Send the complete list every time - it replaces "
+            .. "the previous one. Keep items short and concrete, and clear the list when the work is finished or "
+            .. "dropped. Do not use it for a single-step request.",
         subject = "task list",
         parameters = {
             type = "object",

@@ -450,11 +450,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798628325,
-        "narHash": "sha256-rSOCdlKyJU6m5l/OF26aA0Dh0pNVf1BEeL/obEsFnmQ=",
+        "lastModified": 1798657298,
+        "narHash": "sha256-aCwlLjKK33qdk2rf4c4g/02vVZad8u5z+EpaqTFGA1Y=",
         "ref": "refs/heads/main",
-        "rev": "9d1292540a691305acc77aa5168658b69d552ba6",
-        "revCount": 187,
+        "rev": "cecbf6de9b5b548caa78e554a550a6c01c0546c8",
+        "revCount": 192,
         "type": "git",
         "url": "ssh://git@github.com/uji-labs/uji"
       },
@@ -465,11 +465,11 @@
     },
     "uji-plugins": {
       "locked": {
-        "lastModified": 1797162254,
-        "narHash": "sha256-fuzGDULzDOoLX7gjwwLpyNXUArumVir0lSPhCpvai0U=",
+        "lastModified": 1798649671,
+        "narHash": "sha256-zcFQa6QTGauq35TrPKItwVsFiVJYEqWaFphQftuLQHc=",
         "ref": "refs/heads/main",
-        "rev": "3a3deafb25c4346f7cb45125dc4611eaad329236",
-        "revCount": 37,
+        "rev": "9105892f60655548dc63e3e4ca9e5c1c2462af32",
+        "revCount": 38,
         "type": "git",
         "url": "ssh://git@github.com/uji-labs/uji-plugins"
       },
