@@ -142,11 +142,14 @@
     "vsyscall=none"
   ];
 
+  boot.supportedFilesystems = [ "xfs" ];
+
   programs.fish.enable = true;
 
   environment.systemPackages = [
     pkgs.openrgb
     pkgs.fastfetch
+    pkgs.smartmontools
   ];
 
   boot.loader = {
@@ -244,6 +247,12 @@
       "compress=zstd"
       "noatime"
     ];
+  };
+
+  fileSystems."/var/lib/stacks/mediastack/data" = {
+    device = "/dev/disk/by-uuid/c336e684-5761-4a8c-a7b4-c54d35099fb1";
+    fsType = "xfs";
+    options = [ "noatime" ];
   };
 
   swapDevices = [

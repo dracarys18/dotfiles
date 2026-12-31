@@ -7,6 +7,6 @@
 	"windowScale":	2,
 	"windowX":	0,
 	"windowY":	0,
-	"windowMaximized":	false,
+	"windowMaximized":	true,
 	"audioChannels":	"stereo"
 }

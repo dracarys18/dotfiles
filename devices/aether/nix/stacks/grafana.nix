@@ -294,6 +294,19 @@ in
     };
   };
 
+  systemd.services.grafana = {
+    after = [ "podman-postgres.service" ];
+    wants = [ "podman-postgres.service" ];
+    preStart = ''
+      for _ in $(seq 30); do
+        if ${pkgs.postgresql}/bin/pg_isready -q -h 127.0.0.1 -p 5432; then exit 0; fi
+        sleep 1
+      done
+      echo "postgres is not accepting connections" >&2
+      exit 1
+    '';
+  };
+
   systemd.services.grafana.serviceConfig.EnvironmentFile = [
     config.sops.secrets."grafana-env".path
   ];

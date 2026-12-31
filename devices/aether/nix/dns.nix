@@ -100,8 +100,16 @@ in
     };
     script = ''
       set -eu
-      ip4=$(${config.services.tailscale.package}/bin/tailscale ip -4)
-      ip6=$(${config.services.tailscale.package}/bin/tailscale ip -6)
+      for _ in $(seq 60); do
+        ip4=$(${config.services.tailscale.package}/bin/tailscale ip -4 2>/dev/null || true)
+        ip6=$(${config.services.tailscale.package}/bin/tailscale ip -6 2>/dev/null || true)
+        if [ -n "$ip4" ] && [ -n "$ip6" ]; then break; fi
+        sleep 2
+      done
+      if [ -z "$ip4" ] || [ -z "$ip6" ]; then
+        echo "tailscale is not up; cannot resolve TAILSCALE_IPV4/TAILSCALE_IPV6" >&2
+        exit 1
+      fi
       ${pkgs.coreutils}/bin/install -d -m 0755 /run/octodns/zones
       ${pkgs.gnused}/bin/sed \
         -e "s/TAILSCALE_IPV4/$ip4/g" \

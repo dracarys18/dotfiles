@@ -19,15 +19,48 @@ let
       weatherapi = "weatherapiapikey";
     };
     layout = {
-      System.style = "row";
-      System.columns = 5;
-      Metrics.style = "row";
-      Metrics.columns = 5;
       Tools.style = "row";
       Tools.columns = 5;
     };
     statusStyle = "dot";
   };
+
+  widgets = [
+    {
+      resources = {
+        label = "cpu / memory";
+        cpu = true;
+        memory = true;
+        uptime = true;
+        expanded = true;
+        refresh = 5000;
+      };
+    }
+    {
+      resources = {
+        label = "root (nvme)";
+        disk = "/disks/root";
+        expanded = true;
+        refresh = 5000;
+      };
+    }
+    {
+      resources = {
+        label = "stacks (ssd)";
+        disk = "/disks/ssd";
+        expanded = true;
+        refresh = 5000;
+      };
+    }
+    {
+      resources = {
+        label = "media (hdd)";
+        disk = "/disks/media";
+        expanded = true;
+        refresh = 5000;
+      };
+    }
+  ];
 
   customCss = ''
     html.dark {
@@ -78,11 +111,14 @@ in
     volumes = [
       "${cfg}/services.yaml:/app/config/services.yaml:ro"
       "${yaml.generate "settings.yaml" settings}:/app/config/settings.yaml:ro"
-      "${yaml.generate "widgets.yaml" [ ]}:/app/config/widgets.yaml:ro"
+      "${yaml.generate "widgets.yaml" widgets}:/app/config/widgets.yaml:ro"
       "${yaml.generate "bookmarks.yaml" [ ]}:/app/config/bookmarks.yaml:ro"
       "${pkgs.writeText "custom.css" customCss}:/app/config/custom.css:ro"
       "${./homepage-cartero.png}:/app/public/images/cartero.png:ro"
       "${d}/logs:/app/config/logs"
+      "/:/disks/root:ro"
+      "/var/lib/stacks:/disks/ssd:ro"
+      "/var/lib/stacks/mediastack/data:/disks/media:ro"
     ];
     ports = [ "127.0.0.1:3669:3000" ];
   };
