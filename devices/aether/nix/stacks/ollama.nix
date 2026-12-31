@@ -7,7 +7,7 @@
   services.ollama = {
     enable = true;
     host = "10.88.0.1";
-    loadModels = [ "hf.co/gpustack/bge-m3-GGUF:Q8_0" ];
+    loadModels = [ ];
     syncModels = true;
   };
 
