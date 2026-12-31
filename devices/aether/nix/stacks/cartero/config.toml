@@ -36,7 +36,7 @@ password = "@BLUESKY_PASSWORD@"
 
 [platforms.embedder]
 type = "ollama"
-enabled = true
+enabled = false
 [platforms.embedder.settings]
 embedding_model = "hf.co/gpustack/bge-m3-GGUF:Q8_0"
 
@@ -130,7 +130,7 @@ flaresolverr_timeout_ms = 60000
 
 [processors.embed]
 type = "embed_text"
-enabled = true
+enabled = false
 [processors.embed.settings]
 concurrency = 2
 chunk_size = 1000
@@ -212,7 +212,7 @@ after = "2026-07-01T00:00:00Z"
 
 [processors.embed_dedupe]
 type = "embed_dedupe"
-enabled = true
+enabled = false
 [processors.embed_dedupe.settings]
 embed_threshold = 0.8
 embed_window = "168h"
