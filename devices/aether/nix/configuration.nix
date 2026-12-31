@@ -19,6 +19,11 @@
     enable = true;
     defaultNetwork.settings.dns_enabled = true;
     dockerSocket.enable = true;
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+      flags = [ "--all" ];
+    };
   };
   virtualisation.oci-containers.backend = "podman";
 
