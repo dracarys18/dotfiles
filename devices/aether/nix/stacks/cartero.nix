@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 let
   d = "/var/lib/stacks/cartero";
@@ -13,35 +13,6 @@ in
     "d ${d} 0755 root root -"
     "d ${d}/data 0755 root root -"
   ];
-
-  systemd.services.cartero-partitions = {
-    description = "Maintain monthly partitions for cartero's Postgres tables";
-    after = [ "podman-postgres.service" "podman-cartero.service" ];
-    wants = [ "podman-postgres.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = false;
-      TimeoutStartSec = "120s";
-    };
-    script = ''
-      set -eu
-      tries=0
-      until ${pkgs.podman}/bin/podman exec postgres pg_isready -U postgres -q; do
-        tries=$((tries + 1))
-        [ "$tries" -ge 30 ] && exit 1
-        sleep 2
-      done
-      ${pkgs.podman}/bin/podman exec -i postgres psql -v ON_ERROR_STOP=1 -q -U postgres -d cartero < ${./cartero/partition.sql}
-    '';
-  };
-
-  systemd.timers.cartero-partitions = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "daily";
-      Persistent = true;
-    };
-  };
 
   sops.secrets = {
     "cartero-config/jev_api_key" = {
