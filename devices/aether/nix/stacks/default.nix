@@ -5,6 +5,7 @@
     ./bentopdf.nix
     ./caddy.nix
     ./cartero.nix
+    ./diun.nix
     ./domain.nix
     ./grafana.nix
     ./homeassistant.nix

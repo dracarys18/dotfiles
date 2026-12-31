@@ -102,7 +102,7 @@ in
 
   virtualisation.oci-containers.containers = {
     cartero = {
-      image = "ghcr.io/dracarys18/cartero@sha256:3af2cd3b7d898e23aa3845b80bc4b8e3469b2856c261fb95c21bfd8cbd892cc0";
+      image = "ghcr.io/dracarys18/cartero@sha256:05c7043afcbd42b062c2dfd1c99b73679c4322d2ec884af522bcfb48ac68a4d4";
       environment = {
         TZ = "UTC";
         OLLAMA_HOST = "http://host.docker.internal:11434";
@@ -134,7 +134,7 @@ in
     };
 
     anubis-news = {
-      image = "ghcr.io/techarohq/anubis@sha256:5fcbce70ee6168be5b226d19bec90111d0acd0daf13028fa06b044cf3ebbbd5f";
+      image = "ghcr.io/techarohq/anubis@sha256:077444e53e9b6b92ed8c6a71074b5327911109a6a8e1c87b57aa8ef03919f76d";
       environment = {
         BIND = ":8923";
         TARGET = "http://cartero:8080";
@@ -147,7 +147,7 @@ in
     };
 
     cloudflare-tunnel = {
-      image = "cloudflare/cloudflared@sha256:a6be94f4f1c8099e26560097c16155037e23764ac60c1bfb1274a1bf3a01a096";
+      image = "cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4";
       cmd = [
         "tunnel"
         "--no-autoupdate"
@@ -158,7 +158,7 @@ in
     };
 
     cartero-reader = {
-      image = "ghcr.io/jina-ai/reader@sha256:8cc9a5cf6dc9c240235fccc0026661de74b6e13c21b36e6a86b3281b9ef10f28";
+      image = "ghcr.io/jina-ai/reader@sha256:9d045800ffa1bc95021cd4836899bd08cb2dcf343f65e60734ff2f274bd77f3e";
       autoStart = false;
       extraOptions = [
         "--memory=2g"

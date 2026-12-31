@@ -193,7 +193,7 @@ in
   };
 
   virtualisation.oci-containers.containers.authelia = {
-    image = "ghcr.io/authelia/authelia@sha256:a9931f4443882fcc43bc368bffd40b51ff1867045d46c8dc2e87fb2b03a32178";
+    image = "ghcr.io/authelia/authelia@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54";
     dependsOn = [
       "postgres"
       "redis"

@@ -187,7 +187,7 @@ in
   sops.secrets."postgres".restartUnits = [ "podman-postgres.service" ];
 
   virtualisation.oci-containers.containers.postgres = {
-    image = "pgvector/pgvector@sha256:0a547a6067fdea4eec4cfb0887c4ddae2e91b1932cecc071541c14ee318312ce";
+    image = "pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061";
     extraOptions = [ ];
     environment = {
       POSTGRES_USER = "postgres";

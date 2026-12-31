@@ -14,7 +14,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.searxng-core = {
-    image = "docker.io/searxng/searxng@sha256:a7fc607aa6723f5a8982105bcc5ffba4d1b9fc7c6922a31a88d6e4cba49ef12a";
+    image = "docker.io/searxng/searxng@sha256:98cd9865379b7e9140baffe5f2f6682a707ace5360c1f8dc4b47ae94f3790fa8";
     environmentFiles = [ config.sops.secrets."searchxng".path ];
     volumes = [
       "${d}/core-config:/etc/searxng"

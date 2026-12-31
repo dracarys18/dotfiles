@@ -78,10 +78,11 @@ in
 
   virtualisation.oci-containers.containers = {
     adguardhome = {
-      image = "adguard/adguardhome@sha256:c0c09989753b542009c3dc27df14657952de91c204d80079bea6c53df1c6290f";
+      image = "adguard/adguardhome@sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5";
       volumes = [
         "${d}/conf:/opt/adguardhome/conf"
         "${d}/work:/opt/adguardhome/work"
+        "/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro"
       ];
       extraOptions = [
         "--network=host"

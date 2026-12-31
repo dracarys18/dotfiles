@@ -101,7 +101,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.homepage = {
-    image = "ghcr.io/gethomepage/homepage@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18";
+    image = "ghcr.io/gethomepage/homepage@sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3";
     environment = {
       HOMEPAGE_ALLOWED_HOSTS = "home.${config.homelab.domain}";
       PUID = "1000";

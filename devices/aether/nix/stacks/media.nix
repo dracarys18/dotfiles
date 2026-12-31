@@ -200,7 +200,7 @@ in
 
   virtualisation.oci-containers.containers = {
     jellyfin = {
-      image = "lscr.io/linuxserver/jellyfin@sha256:b10044530553b2506f06279bf0b5223f9534f434f87a277da4b8fa8ac386cb58";
+      image = "lscr.io/linuxserver/jellyfin@sha256:934dee66596a9e6c81ea838cb9c436ca22f6fa34642c2b87ca1b36c8e975e924";
       environment = linuxserverEnv;
       volumes = [
         "${d}/config/jellyfin:/config"
@@ -217,7 +217,7 @@ in
     };
 
     radarr = {
-      image = "lscr.io/linuxserver/radarr@sha256:b7dc6ad52f645a8db3970b32218b2d5d133cab8b8ad66f2e7f73fe2ce382f002";
+      image = "lscr.io/linuxserver/radarr@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a";
       environment = linuxserverEnv;
       volumes = [
         "${d}/config/radarr:/config"
@@ -237,14 +237,14 @@ in
     };
 
     prowlarr = {
-      image = "lscr.io/linuxserver/prowlarr@sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48";
+      image = "lscr.io/linuxserver/prowlarr@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae";
       environment = linuxserverEnv;
       volumes = [ "${d}/config/prowlarr:/config" ];
       ports = [ "127.0.0.1:9696:9696" ];
     };
 
     bazarr = {
-      image = "lscr.io/linuxserver/bazarr@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada";
+      image = "lscr.io/linuxserver/bazarr@sha256:492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9";
       environment = linuxserverEnv;
       dependsOn = [
         "radarr"
@@ -285,7 +285,7 @@ in
     };
 
     qbittorrent = {
-      image = "lscr.io/linuxserver/qbittorrent@sha256:1fa2f9692501f27ce51c4fffd771d63ec38f1163cb648941c324344b7c5a3915";
+      image = "lscr.io/linuxserver/qbittorrent@sha256:5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7";
       environment = linuxserverEnv // {
         WEBUI_PORT = "8080";
       };
@@ -301,7 +301,7 @@ in
     };
 
     flaresolverr = {
-      image = "ghcr.io/flaresolverr/flaresolverr@sha256:4ad0ed7de64622f9823594bf7bc237149158fca881f875aafbdd8456f6467134";
+      image = "ghcr.io/flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767";
       environment = {
         LOG_LEVEL = "info";
         TZ = "Asia/Kolkata";
@@ -338,7 +338,7 @@ in
     };
 
     maintainerr = {
-      image = "ghcr.io/maintainerr/maintainerr@sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f";
+      image = "ghcr.io/maintainerr/maintainerr@sha256:ed961c3beeaffe85a5863f18deee58a73ab9877041f6724770aca10efe054b56";
       environment = {
         TZ = "Asia/Kolkata";
         TELEMETRY = "off";

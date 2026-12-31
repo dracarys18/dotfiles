@@ -24,7 +24,7 @@ in
   };
 
   virtualisation.oci-containers.containers.shiori = {
-    image = "ghcr.io/go-shiori/shiori@sha256:36b8aa7db6a55979dd591f6520c22e7935ff136ba7028355c76235928d959e59";
+    image = "ghcr.io/go-shiori/shiori@sha256:d3bdfc1b68b8f267a04cf74d73b8a0e1d99ac71c3a9047375e97202f079eb1f6";
     dependsOn = [ "postgres" ];
     environment = {
       TZ = "Asia/Kolkata";

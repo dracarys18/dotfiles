@@ -13,7 +13,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.couchdb-for-ols = {
-    image = "couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17";
+    image = "couchdb@sha256:5f8a06dd9abc87a90bebd86aee882d402314d68ebc3149b916f82677d63ade8e";
     user = "5984:5984";
     environment.COUCHDB_USER = "obsidian_admin";
     environmentFiles = [ config.sops.secrets."obsidian".path ];

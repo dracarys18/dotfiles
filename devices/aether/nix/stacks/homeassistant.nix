@@ -150,7 +150,7 @@ in
 
   virtualisation.oci-containers.containers = {
     homeassistant = {
-      image = "ghcr.io/home-assistant/home-assistant@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d";
+      image = "ghcr.io/home-assistant/home-assistant@sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea";
       environment.TZ = "Asia/Kolkata";
       environmentFiles = [ config.sops.templates."homeassistant.env".path ];
       volumes = [
@@ -170,7 +170,7 @@ in
     };
 
     matter-server = {
-      image = "ghcr.io/matter-js/matterjs-server@sha256:27d68110ba213d35e2f10513be9d379acad4d3e809356df4e00c0e9c4c9e48d7";
+      image = "ghcr.io/matter-js/matterjs-server@sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb";
       environment = {
         STORAGE_PATH = "/data";
         PRIMARY_INTERFACE = "lan0";
