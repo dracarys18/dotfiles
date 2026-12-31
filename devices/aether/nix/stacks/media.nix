@@ -28,6 +28,12 @@ let
     stripRoot = false;
   };
 
+  introSkipperPlugin = pkgs.fetchzip {
+    url = "https://github.com/intro-skipper/intro-skipper/releases/download/12.0/v12.0.8.0/intro-skipper-v12.0.8.0.zip";
+    hash = "sha256-cX7ygtQOhJdvAcVrpMpdxpyOmZMPQeCAExswme5J18A=";
+    stripRoot = false;
+  };
+
   arrProfiles = {
     sonarr = {
       port = 8989;
@@ -84,6 +90,8 @@ in
     "d ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 -"
     "d ${d}/config/jellyfin/data/plugins 0755 1000 1000 -"
     "d ${d}/config/jellyfin/data/plugins/configurations 0755 1000 1000 -"
+    "d ${d}/config/jellyfin/data/plugins/IntroSkipper 0755 1000 1000 -"
+    "C+ ${d}/config/jellyfin/data/plugins/IntroSkipper/IntroSkipper.dll 0644 1000 1000 - ${introSkipperPlugin}/IntroSkipper.dll"
     "R ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr"
     "C+ ${d}/config/jellyfin/data/plugins/Jellyfin.Plugin.Bazarr 0755 1000 1000 - ${bazarrPlugin}"
     "C+ ${d}/config/jellyfin/data/plugins/configurations/Jellyfin.Plugin.Bazarr.xml 0644 1000 1000 - ${config.sops.templates."jellyfin-bazarr.xml".path}"
