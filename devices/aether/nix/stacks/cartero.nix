@@ -102,7 +102,7 @@ in
 
   virtualisation.oci-containers.containers = {
     cartero = {
-      image = "ghcr.io/dracarys18/cartero@sha256:05c7043afcbd42b062c2dfd1c99b73679c4322d2ec884af522bcfb48ac68a4d4";
+      image = "ghcr.io/dracarys18/cartero@sha256:ae5714e2ce3935ce61ef39674f52e4205341b9ebbb4856b324ffd92c77e4badb";
       environment = {
         TZ = "UTC";
         OLLAMA_HOST = "http://host.docker.internal:11434";

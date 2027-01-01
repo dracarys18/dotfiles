@@ -36,9 +36,9 @@ password = "@BLUESKY_PASSWORD@"
 
 [platforms.embedder]
 type = "ollama"
-enabled = false
+enabled = true
 [platforms.embedder.settings]
-embedding_model = "hf.co/gpustack/bge-m3-GGUF:Q8_0"
+embedding_model = "hf.co/unsloth/bge-small-en-v1.5-GGUF"
 
 [platforms.reranker]
 type = "rerank"
@@ -128,14 +128,9 @@ concurrency = 20
 flaresolverr_url = "http://flaresolverr:8191"
 flaresolverr_timeout_ms = 60000
 
-[processors.embed]
+[processors.embed_text]
 type = "embed_text"
-enabled = false
-[processors.embed.settings]
-concurrency = 2
-chunk_size = 1000
-max_chunks = 5
-cache_ttl = "48h"
+enabled = true
 
 [processors.summary]
 type = "summary"
@@ -212,10 +207,12 @@ after = "2026-07-01T00:00:00Z"
 
 [processors.embed_dedupe]
 type = "embed_dedupe"
-enabled = false
+enabled = true
 [processors.embed_dedupe.settings]
-embed_threshold = 0.8
+embed_threshold = 0.9
 embed_window = "168h"
+simhash_distance = 4
+simhash_window = "168h"
 
 [blocklist]
 domains_file = "/app/spamlist.txt"

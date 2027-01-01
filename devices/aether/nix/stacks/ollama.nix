@@ -7,7 +7,7 @@
   services.ollama = {
     enable = true;
     host = "10.88.0.1";
-    loadModels = [ ];
+    loadModels = [ "hf.co/unsloth/bge-small-en-v1.5-GGUF" ];
     syncModels = true;
   };
 
