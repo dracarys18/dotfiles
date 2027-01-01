@@ -90,6 +90,11 @@ let
       color: rgb(255 255 255 / 55%);
       letter-spacing: 0.04em;
     }
+
+    /* Homepage draws uptime as a usage bar from seconds-of-minute; hide it, keep the text */
+    div.flex:has(> .information-widget-resource:nth-child(3)) > .information-widget-resource:last-child .resource-usage {
+      display: none;
+    }
   '';
 in
 {
